@@ -177,7 +177,6 @@ export function AssessmentReportPdfDocument({
           <View>
             {logoDataUri && (
               <View style={styles.logoRow}>
-                {/* eslint-disable-next-line jsx-a11y/alt-text */}
                 <PdfImage src={logoDataUri} style={styles.brandLogo} />
               </View>
             )}

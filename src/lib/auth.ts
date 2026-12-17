@@ -7,7 +7,7 @@ import { env, runtimeFlags } from "./env";
 
 let authInstance: ReturnType<typeof createBetterAuth> | null = null;
 
-function createBetterAuth() {
+function createBetterAuth(includeNextCookiesPlugin = true) {
   const db = getDb();
   return betterAuth({
     secret: env.BETTER_AUTH_SECRET,
@@ -26,14 +26,20 @@ function createBetterAuth() {
     }),
     emailAndPassword: {
       enabled: true,
-      autoSignIn: true,
+      autoSignIn: includeNextCookiesPlugin,
     },
-    plugins: [
-      organization({
-        allowUserToCreateOrganization: true,
-      }),
-      nextCookies(),
-    ],
+    plugins: includeNextCookiesPlugin
+      ? [
+          organization({
+            allowUserToCreateOrganization: true,
+          }),
+          nextCookies(),
+        ]
+      : [
+          organization({
+            allowUserToCreateOrganization: true,
+          }),
+        ],
   });
 }
 
@@ -42,7 +48,14 @@ export function getBetterAuth() {
     return null;
   }
   if (!authInstance) {
-    authInstance = createBetterAuth();
+    authInstance = createBetterAuth(true);
   }
   return authInstance;
+}
+
+export function getCliBetterAuth() {
+  if (!process.env.DATABASE_URL && !runtimeFlags.hasDatabase) {
+    return null;
+  }
+  return createBetterAuth(false);
 }

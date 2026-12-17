@@ -1,47 +1,135 @@
+import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
+import { getCliBetterAuth } from "@/lib/auth";
 import {
   SEED_ACCESS_TOKENS,
   SEED_ASSESSMENTS,
-  SEED_MEMBERSHIPS,
   SEED_ORGANIZATIONS,
   SEED_QUESTIONS,
   SEED_SECTIONS,
   SEED_USERS,
 } from "./data";
 
+async function ensureAuthUser(seedUser: {
+  id: string;
+  name: string;
+  email: string;
+  globalRole: string;
+}): Promise<string> {
+  const db = getDb();
+  const existing = await db.query.users.findFirst({
+    where: eq(schema.users.email, seedUser.email),
+  });
+  if (existing) {
+    return existing.id;
+  }
+
+  const auth = getCliBetterAuth();
+  if (auth) {
+    try {
+      const created = await auth.api.signUpEmail({
+        body: {
+          name: seedUser.name,
+          email: seedUser.email,
+          password: "PasswordKuat123!",
+        },
+      });
+      if (created?.user?.id) {
+        await db
+          .update(schema.users)
+          .set({ globalRole: seedUser.globalRole, emailVerified: true })
+          .where(eq(schema.users.id, created.user.id));
+        return created.user.id;
+      }
+    } catch {
+      const retry = await db.query.users.findFirst({
+        where: eq(schema.users.email, seedUser.email),
+      });
+      if (retry) return retry.id;
+    }
+  }
+
+  await db
+    .insert(schema.users)
+    .values({
+      ...seedUser,
+      emailVerified: true,
+    })
+    .onConflictDoNothing({ target: schema.users.id });
+  return seedUser.id;
+}
+
 async function seed() {
   const db = getDb();
-  console.log("Seeding Neon PostgreSQL database...");
+  console.log("Seeding Neon PostgreSQL database for bacaaa...");
 
   for (const org of SEED_ORGANIZATIONS) {
     await db
       .insert(schema.organizations)
-      .values(org)
-      .onConflictDoNothing({ target: schema.organizations.id });
-  }
-
-  for (const user of SEED_USERS) {
-    await db
-      .insert(schema.users)
       .values({
-        ...user,
-        emailVerified: true,
+        ...org,
+        metadata: JSON.stringify({ branding: org.brandingJson }),
       })
-      .onConflictDoNothing({ target: schema.users.id });
+      .onConflictDoUpdate({
+        target: schema.organizations.id,
+        set: {
+          name: org.name,
+          brandingJson: org.brandingJson,
+          metadata: JSON.stringify({ branding: org.brandingJson }),
+        },
+      });
   }
 
-  for (const member of SEED_MEMBERSHIPS) {
+  const userIdMap = new Map<string, string>();
+  for (const user of SEED_USERS) {
+    const realId = await ensureAuthUser(user);
+    userIdMap.set(user.id, realId);
+  }
+
+  const rakaId = userIdMap.get("usr_raka_pratama")!;
+  const sariId = userIdMap.get("usr_sari_wulandari")!;
+
+  const memberships = [
+    {
+      id: "mem_raka_platform",
+      organizationId: "org_platform",
+      userId: rakaId,
+      role: "owner",
+    },
+    {
+      id: "mem_raka_bimbel",
+      organizationId: "org_bimbel_nusantara",
+      userId: rakaId,
+      role: "owner",
+    },
+    {
+      id: "mem_sari_platform",
+      organizationId: "org_platform",
+      userId: sariId,
+      role: "psychologist",
+    },
+  ];
+
+  for (const member of memberships) {
     await db
       .insert(schema.organizationMembers)
       .values(member)
-      .onConflictDoNothing({ target: schema.organizationMembers.id });
+      .onConflictDoNothing();
   }
 
   for (const assessment of SEED_ASSESSMENTS) {
     await db
       .insert(schema.assessments)
       .values(assessment)
-      .onConflictDoNothing({ target: schema.assessments.id });
+      .onConflictDoUpdate({
+        target: schema.assessments.id,
+        set: {
+          title: assessment.title,
+          description: assessment.description,
+          status: assessment.status,
+          isPublic: assessment.isPublic,
+        },
+      });
   }
 
   for (const section of SEED_SECTIONS) {
@@ -81,7 +169,7 @@ async function seed() {
     .onConflictDoNothing({ target: schema.creditLedger.id });
 
   console.log(
-    `Seed complete: ${SEED_ASSESSMENTS.length} assessments, ${SEED_QUESTIONS.length} questions.`
+    `Seed complete: ${SEED_ASSESSMENTS.length} assessments, ${SEED_QUESTIONS.length} questions, demo login ready (raka@bacaaa.id / PasswordKuat123!).`
   );
 }
 

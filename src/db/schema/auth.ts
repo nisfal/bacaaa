@@ -66,6 +66,7 @@ export const organizations = pgTable("organizations", {
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   logo: text("logo"),
+  metadata: text("metadata"),
   brandingJson: jsonb("branding_json")
     .$type<OrganizationBranding>()
     .notNull()
