@@ -1,3 +1,4 @@
+import cpnsSkdHotsBank from "./cpns-skd-hots.json";
 import {
   BEHAVIOR_PRESETS,
   type AnswerKey,
@@ -55,6 +56,7 @@ export interface SeedQuestion {
   payload: QuestionPayload;
   answerKey: AnswerKey;
   explanationMd: string | null;
+  metadata?: Record<string, unknown>;
 }
 
 export interface SeedAssessment {
@@ -148,6 +150,38 @@ export const SEED_MEMBERSHIPS: SeedMembership[] = [
 ];
 
 export const SEED_ASSESSMENTS: SeedAssessment[] = [
+  {
+    id: "asm_cpns_skd_hots_2026",
+    organizationId: "org_platform",
+    slug: "tryout-cpns-skd-hots-kemenpanrb",
+    title: "Tryout Akbar CPNS SKD HOTS KemenPANRB (30 Soal Penalaran)",
+    description:
+      "Paket soal penalaran HOTS orisinal mengacu kisi-kisi KemenPANRB meliputi TWK studi kasus kebangsaan & EYD V, TIU verbal-numerik terverifikasi, serta TKP dilema kerja ASN berbobot 1-5.",
+    category: "cpns",
+    status: "published",
+    uiTheme: "formal",
+    behaviorConfig: {
+      ...BEHAVIOR_PRESETS.cpns,
+      requireFullscreen: false,
+      maxTabSwitches: 3,
+    },
+    scoringStrategy: "weighted_category",
+    scoringConfig: {
+      strategy: "weighted_category",
+      requireAllSectionsPass: true,
+      totalPassingScore: 113,
+      sections: {
+        TWK: { title: "Tes Wawasan Kebangsaan", passingThreshold: 35, maxScore: 50 },
+        TIU: { title: "Tes Intelegensia Umum", passingThreshold: 40, maxScore: 50 },
+        TKP: { title: "Tes Karakteristik Pribadi", passingThreshold: 38, maxScore: 50 },
+      },
+    },
+    isPublic: true,
+    durationSeconds: 2700,
+    priceIdr: 0,
+    reportPriceIdr: 29000,
+    version: 1,
+  },
   {
     id: "asm_cpns_skd_2026",
     organizationId: "org_platform",
@@ -385,6 +419,40 @@ export const SEED_ASSESSMENTS: SeedAssessment[] = [
 ];
 
 export const SEED_SECTIONS: SeedSection[] = [
+  // CPNS HOTS 30 Soal
+  {
+    id: "sec_hots_twk",
+    assessmentId: "asm_cpns_skd_hots_2026",
+    code: "TWK",
+    title: "Tes Wawasan Kebangsaan (HOTS)",
+    instructions:
+      "Studi kasus nasionalisme, integritas, bela negara, pilar negara, dan bahasa negara (benar = 5, salah/kosong = 0).",
+    orderIndex: 1,
+    durationSeconds: null,
+    passingThreshold: 35,
+  },
+  {
+    id: "sec_hots_tiu",
+    assessmentId: "asm_cpns_skd_hots_2026",
+    code: "TIU",
+    title: "Tes Intelegensia Umum (Verbal & Numerik)",
+    instructions:
+      "Penalaran verbal (analogi, silogisme, analitis) dan kuantitatif numerik (benar = 5, salah/kosong = 0).",
+    orderIndex: 2,
+    durationSeconds: null,
+    passingThreshold: 40,
+  },
+  {
+    id: "sec_hots_tkp",
+    assessmentId: "asm_cpns_skd_hots_2026",
+    code: "TKP",
+    title: "Tes Karakteristik Pribadi (Dilema ASN)",
+    instructions:
+      "Setiap opsi memiliki gradasi bobot unik 1 hingga 5 poin sesuai standar pelayanan dan profesionalisme ASN.",
+    orderIndex: 3,
+    durationSeconds: null,
+    passingThreshold: 38,
+  },
   // CPNS
   {
     id: "sec_cpns_twk",
@@ -489,7 +557,28 @@ const KRAEPELIN_COLUMNS: number[][] = [
   [8, 6, 4, 9, 7, 5, 3, 8, 5],
 ];
 
+const HOTS_SECTION_ID_MAP: Record<string, string> = {
+  TWK: "sec_hots_twk",
+  TIU: "sec_hots_tiu",
+  TKP: "sec_hots_tkp",
+};
+
+const HOTS_CPNS_SEED_QUESTIONS: SeedQuestion[] = cpnsSkdHotsBank.questions.map(
+  (q) => ({
+    id: `q_hots_${q.sectionCode.toLowerCase()}_${String(q.orderIndex).padStart(2, "0")}`,
+    assessmentId: "asm_cpns_skd_hots_2026",
+    sectionId: HOTS_SECTION_ID_MAP[q.sectionCode] ?? "sec_hots_twk",
+    orderIndex: q.orderIndex,
+    interactionType: q.interactionType as InteractionType,
+    payload: q.payload as QuestionPayload,
+    answerKey: q.answerKey as AnswerKey,
+    explanationMd: q.explanationMd,
+    metadata: q.metadata,
+  })
+);
+
 export const SEED_QUESTIONS: SeedQuestion[] = [
+  ...HOTS_CPNS_SEED_QUESTIONS,
   // ================= CPNS TWK (4 soal) =================
   {
     id: "q_twk_001",

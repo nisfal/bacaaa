@@ -1,0 +1,1070 @@
+{
+  "replaceExisting": true,
+  "questions": [
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 1,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Pemerintah daerah mewajibkan penggunaan produk usaha mikro lokal dalam pengadaan konsumsi dan perlengkapan kantor meskipun harganya sedikit di atas produk impor massal. Ditinjau dari perspektif nasionalisme ekonomi, kebijakan tersebut bertujuan untuk...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menutup seluruh akses perdagangan luar negeri agar pasar daerah bebas dari persaingan global"
+          },
+          {
+            "id": "b",
+            "text": "Menggantikan mekanisme audit anggaran daerah dengan penunjukan langsung bagi pelaku usaha lokal"
+          },
+          {
+            "id": "c",
+            "text": "Menyeragamkan harga jual komoditas daerah agar sama persis dengan standar harga barang impor"
+          },
+          {
+            "id": "d",
+            "text": "Memperkuat kemandirian ekonomi rakyat serta menjaga perputaran nilai tambah di dalam negeri"
+          },
+          {
+            "id": "e",
+            "text": "Membebaskan pelaku usaha kecil dari kewajiban memenuhi standar mutu barang dan jasa pemerintah"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "d",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Nasionalisme ekonomi dalam belanja publik diwujudkan melalui keberpihakan terukur pada produk dalam negeri (P3DN) untuk memperkuat kemandirian pelaku usaha nasional dan perputaran ekonomi domestik tanpa mengabaikan akuntabilitas mutu.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "nasionalisme", "kemandirian-ekonomi"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 2,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Warga di sebuah kecamatan perbatasan lebih sering memakai mata uang negara tetangga karena keterbatasan akses perbankan nasional dan pasokan logistik domestik. Langkah strategis pemerintah yang paling mencerminkan penguatan nasionalisme berbasis kesejahteraan adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Memperluas jaringan distribusi logistik nasional dan layanan pembayaran rupiah di perbatasan"
+          },
+          {
+            "id": "b",
+            "text": "Menjatuhkan sanksi pidana langsung kepada seluruh warga yang menyimpan mata uang negara jiran"
+          },
+          {
+            "id": "c",
+            "text": "Menutup pos lintas batas tradisional secara permanen tanpa menyediakan pasar pengganti lokal"
+          },
+          {
+            "id": "d",
+            "text": "Mewajibkan upacara bendera harian bagi pedagang pasar perbatasan sebagai syarat izin berjualan"
+          },
+          {
+            "id": "e",
+            "text": "Memindahkan pemukiman penduduk perbatasan ke ibu kota provinsi agar mudah diawasi pemerintah"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "a",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Kedaulatan rupiah dan rasa kebangsaan di wilayah 3T/perbatasan harus dibangun melalui kehadiran nyata negara dalam pemerataan konektivitas logistik serta akses keuangan nasional, bukan semata pendekatan represif.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "nasionalisme", "wilayah-perbatasan"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 3,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Seorang anggota kelompok kerja pemilihan pengadaan barang mendapati bahwa salah satu perusahaan peserta tender dipimpin oleh adik kandungnya. Dokumen perusahaan tersebut sebenarnya memenuhi kualifikasi teknis. Tindakan yang paling mencerminkan integritas pejabat publik adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tetap menilai dokumen secara diam-diam selama tidak memberikan tambahan nilai di luar aturan"
+          },
+          {
+            "id": "b",
+            "text": "Menggugurkan perusahaan tersebut secara sepihak agar dirinya tidak dicurigai oleh atasan"
+          },
+          {
+            "id": "c",
+            "text": "Meminta adiknya meminjam nama perusahaan lain agar hubungan keluarga tidak tercatat resmi"
+          },
+          {
+            "id": "d",
+            "text": "Menyerahkan kata sandi akun evaluasi miliknya kepada rekan sejawat hingga proses tender usai"
+          },
+          {
+            "id": "e",
+            "text": "Mendeklarasikan benturan kepentingan secara tertulis dan mengundurkan diri dari paket evaluasi"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "e",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Prinsip tata kelola pemerintahan yang bersih mengharuskan pejabat yang memiliki potensi maupun kondisi nyata benturan kepentingan (conflict of interest) mendeklarasikannya secara resmi kepada atasan dan menarik diri dari pengambilan keputusan terkait.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "integritas", "benturan-kepentingan"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 4,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Seorang bendahara pengeluaran diminta oleh kepala bidang untuk mencairkan anggaran perjalanan dinas fiktif dengan alasan dana tersebut akan dialihkan bagi kegiatan sosial kantor. Sikap berintegritas yang tepat ditempuh bendahara tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mencairkan dana tersebut karena tujuannya tidak dipakai untuk memperkaya pribadi pejabat"
+          },
+          {
+            "id": "b",
+            "text": "Menolak pencairan dengan merujuk aturan akuntabilitas serta melaporkan lewat kanal pengaduan"
+          },
+          {
+            "id": "c",
+            "text": "Menyetujui pencairan sebagian anggaran asalkan disertai kuitansi kegiatan sosial yang lengkap"
+          },
+          {
+            "id": "d",
+            "text": "Menunda pencairan tanpa penjelasan hingga tahun anggaran berakhir dengan sendirinya di sistem"
+          },
+          {
+            "id": "e",
+            "text": "Membagikan tangkapan layar percakapan internal tersebut ke media sosial pribadi secara terbuka"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "b",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Pertanggungjawaban fiktif tetap merupakan penyimpangan hukum keuangan negara meskipun berdalih kegiatan sosial. Integritas menuntut penolakan berbasis regulasi dan pelaporan melalui saluran resmi (whistleblowing system/APIP).",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "integritas", "akuntabilitas-publik"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 5,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Ancaman terhadap kedaulatan negara masa kini banyak berwujud serangan siber terhadap pusat data layanan kependudukan dan penyebaran disinformasi terorganisasi. Perwujudan bela negara nonmiliter oleh seorang analis sistem pemerintahan dalam menghadapi ancaman tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Memutus seluruh akses layanan daring masyarakat agar basis data instansi tersimpan luring"
+          },
+          {
+            "id": "b",
+            "text": "Mengambil alih tugas penindakan hukum siber yang menjadi kewenangan aparat penegak hukum"
+          },
+          {
+            "id": "c",
+            "text": "Memperkuat keamanan arsitektur data, menerapkan audit berkala, dan mengedukasi literasi aman"
+          },
+          {
+            "id": "d",
+            "text": "Membeli perangkat lunak asing berbiaya tertinggi tanpa melakukan uji kelaikan keamanan kode"
+          },
+          {
+            "id": "e",
+            "text": "Menyembunyikan insiden kebocoran data warga agar reputasi pimpinan instansi tetap terjaga"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "c",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Sesuai UU Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, pengabdian sesuai profesi merupakan bentuk bela negara nonmiliter; bagi analis TI, hal itu diwujudkan melalui penguatan ketahanan siber dan perlindungan data warga.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "bela-negara", "ketahanan-siber"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 6,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Krisis rantai pasok pangan global berpotensi mengganggu stabilitas sosial dan ketahanan nasional apabila daerah sangat bergantung pada satu komoditas impor. Kontribusi nyata penyuluh pertanian sebagai wujud bela negara dalam konteks tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mendampingi petani mengembangkan diversifikasi pangan lokal unggul dan budi daya berkelanjutan"
+          },
+          {
+            "id": "b",
+            "text": "Melarang masyarakat mengonsumsi bahan pangan olahan selain beras yang ditanam di desanya"
+          },
+          {
+            "id": "c",
+            "text": "Menetapkan kuota harga gabah nasional secara sepihak di luar kewenangan pemerintah pusat"
+          },
+          {
+            "id": "d",
+            "text": "Mengalihkan seluruh lahan konservasi hutan lindung menjadi area perkebunan monokultur cepat"
+          },
+          {
+            "id": "e",
+            "text": "Menunggu bantuan bibit impor tiba sebelum memulai penyuluhan masa tanam kepada kelompok tani"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "a",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Ketahanan pangan merupakan pilar strategis keamanan nasional. Pengabdian profesi penyuluh pertanian melalui diversifikasi pangan lokal memperkuat kemandirian bangsa terhadap guncangan pasokan eksternal.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "bela-negara", "ketahanan-pangan"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 7,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Dalam musyawarah perencanaan pembangunan daerah, usulan kelompok rentan sering terpinggirkan oleh proyek fisik berskala besar yang diusulkan kelompok mayoritas. Kebijakan fasilitator pemerintah yang selaras dengan pengamalan sila keempat dan kelima Pancasila adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menentukan seluruh alokasi anggaran lewat pemungutan suara terbanyak agar rapat cepat selesai"
+          },
+          {
+            "id": "b",
+            "text": "Menyerahkan keputusan sepenuhnya kepada kepala daerah tanpa membahas masukan warga di forum"
+          },
+          {
+            "id": "c",
+            "text": "Membagi rata anggaran ke seluruh rukun warga dengan nominal identik tanpa melihat tingkat kebutuhan"
+          },
+          {
+            "id": "d",
+            "text": "Menunda seluruh pembangunan infrastruktur fisik sampai semua tuntutan individu warga terpenuhi"
+          },
+          {
+            "id": "e",
+            "text": "Menjamin ruang partisipasi bermakna bagi kelompok rentan guna mewujudkan pemerataan berkeadilan"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "e",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Demokrasi Pancasila (Sila ke-4) tidak berhenti pada dominasi suara mayoritas, melainkan musyawarah inklusif yang berorientasi pada keadilan sosial dan keberpihakan proporsional bagi kelompok rentan (Sila ke-5).",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "pilar-negara", "pancasila"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 8,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Sebuah pemerintah kabupaten menerbitkan peraturan daerah yang mengenakan retribusi perlintasan atas barang kebutuhan pokok antarkabupaten sehingga memicu kenaikan harga di daerah tetangga. Dalam kerangka Negara Kesatuan Republik Indonesia, regulasi daerah tersebut bermasalah karena...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pemerintah kabupaten sama sekali tidak berwenang memungut pajak maupun retribusi jasa daerah"
+          },
+          {
+            "id": "b",
+            "text": "Setiap peraturan daerah wajib disahkan terlebih dahulu melalui sidang paripurna DPR di pusat"
+          },
+          {
+            "id": "c",
+            "text": "Otonomi daerah tidak boleh menghambat mobilitas ekonomi nasional dan kesatuan pasar dalam NKRI"
+          },
+          {
+            "id": "d",
+            "text": "Pengaturan perdagangan komoditas pangan sepenuhnya diserahkan kepada asosiasi pengusaha swasta"
+          },
+          {
+            "id": "e",
+            "text": "Daerah otonom hanya diperbolehkan mengatur urusan kebudayaan lokal tanpa menyentuh ekonomi"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "c",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Prinsip otonomi daerah dalam bingkai NKRI menegaskan bahwa peraturan daerah tidak boleh bertentangan dengan kepentingan umum, peraturan lebih tinggi, maupun menciptakan hambatan lalu lintas barang/jasa yang merusak kesatuan ekonomi nasional.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "pilar-negara", "nkri-otonomi-daerah"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 9,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Cermati penulisan kalimat dalam draf surat dinas berikut! Manakah kalimat yang paling efektif, hemat kata, dan sepenuhnya mematuhi kaidah bahasa Indonesia baku sesuai EYD V?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Para hadirin sekalian dimohon agar supaya segera memasuki ke dalam ruang rapat paripurna."
+          },
+          {
+            "id": "b",
+            "text": "Demi untuk meningkatkan kwalitas pelayanan, dinas melakukan inovasi sistem antrian terpadu."
+          },
+          {
+            "id": "c",
+            "text": "Berdasarkan daripada laporan evaluasi, terdapat banyak kendala-kendala teknis di lapangan."
+          },
+          {
+            "id": "d",
+            "text": "Untuk meningkatkan kualitas layanan, dinas memperbarui sistem antrean terpadu secara berkala."
+          },
+          {
+            "id": "e",
+            "text": "Kepada seluruh kepala seksi diharapkan kehadirannya tepat waktu di aula lantai dua gedung."
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "d",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Opsi D memiliki subjek yang jelas ('dinas'), predikat aktif ('memperbarui'), bebas pleonasme, serta menggunakan ejaan baku KBBI/EYD V ('kualitas', 'antrean'). Opsi A, B, C mengandung pleonasme dan kata tidak baku, sedangkan opsi E kehilangan subjek karena diawali preposisi 'Kepada'.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "bahasa-negara", "kalimat-efektif"]
+      }
+    },
+    {
+      "sectionCode": "TWK",
+      "orderIndex": 10,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Manakah kalimat berikut yang menerapkan penggunaan huruf kapital serta penulisan gelar dan nama geografi secara tepat sesuai pedoman EYD V?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rapat koordinasi itu dibuka oleh Gubernur Jawa Barat di kawasan sekitar bendungan Jatigede."
+          },
+          {
+            "id": "b",
+            "text": "Kajian mitigasi bencana di sekitar Gunung Merapi dipimpin oleh Prof. Dr. Hendra Wijaya, M.Si."
+          },
+          {
+            "id": "c",
+            "text": "Setiap Hari Jumat para pegawai membeli jeruk Bali dan gula Jawa di koperasi kementerian."
+          },
+          {
+            "id": "d",
+            "text": "Surat keputusan tersebut ditandatangani oleh seorang Menteri yang bertugas di wilayah Timur."
+          },
+          {
+            "id": "e",
+            "text": "Tim peneliti menyeberangi selat Sunda bersama Bupati yang baru dilantik pekan lalu tersebut."
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "b",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Pada opsi B, nama geografi yang diikuti nama diri ditulis kapital ('Gunung Merapi') dan singkatan gelar akademik memakai tanda titik serta koma sebelum gelar belakang ('Prof. Dr. Hendra Wijaya, M.Si.'). Pada opsi lain terdapat kekeliruan: 'bendungan' dan 'selat' seharusnya kapital, 'jeruk bali'/'gula jawa' merupakan nama jenis (huruf kecil), serta 'menteri'/'bupati' tanpa nama orang/wilayah seharusnya huruf kecil.",
+      "metadata": {
+        "tags": ["cpns-skd", "twk", "bahasa-negara", "eyd-v"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 11,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "AUDITOR : TEMUAN : REKOMENDASI = DOKTER : ... : ...",
+        "options": [
+          { "id": "a", "text": "Pasien : Rumah Sakit" },
+          { "id": "b", "text": "Gejala : Pemeriksaan" },
+          { "id": "c", "text": "Diagnosis : Terapi" },
+          { "id": "d", "text": "Stetoskop : Apotek" },
+          { "id": "e", "text": "Perawat : Pemulihan" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "c",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Hubungan fungsional berurutan: seorang AUDITOR memeriksa objek untuk menetapkan TEMUAN masalah, lalu merumuskan REKOMENDASI perbaikan. Sejalan dengan itu, seorang DOKTER memeriksa pasien untuk menetapkan DIAGNOSIS penyakit, lalu merumuskan TERAPI pengobatan.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "verbal-analogi"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 12,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Semua layanan perizinan yang terintegrasi secara daring wajib menerbitkan tanda terima elektronik. Setiap layanan yang menerbitkan tanda terima elektronik dapat dipantau statusnya oleh pemohon secara waktu nyata. Sebagian layanan perizinan di Dinas X belum dapat dipantau statusnya secara waktu nyata. Simpulan yang paling sahih adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seluruh layanan perizinan di Dinas X belum menerbitkan tanda terima secara elektronik"
+          },
+          {
+            "id": "b",
+            "text": "Sebagian layanan perizinan yang terintegrasi daring tidak dapat dipantau waktu nyata"
+          },
+          {
+            "id": "c",
+            "text": "Semua layanan di Dinas X yang dapat dipantau waktu nyata pasti terintegrasi daring"
+          },
+          {
+            "id": "d",
+            "text": "Tidak ada satu pun layanan perizinan di Dinas X yang sudah terintegrasi secara daring"
+          },
+          {
+            "id": "e",
+            "text": "Sebagian layanan perizinan di Dinas X belum terintegrasi secara daring pada sistem"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "e",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Rantai implikasi: Terintegrasi daring (P) -> Tanda terima elektronik (Q) -> Dapat dipantau waktu nyata (R), sehingga P -> R. Karena terdapat layanan di Dinas X yang ~R (belum dapat dipantau waktu nyata), dengan modus tollens diperoleh ~P: sebagian layanan perizinan di Dinas X belum terintegrasi secara daring.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "verbal-silogisme"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 13,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Lima analis layanan (Ardi, Bela, Candra, Dini, dan Eko) dijadwalkan piket masing-masing tepat satu hari berbeda dari Senin hingga Jumat. Ardi bertugas tepat dua hari sebelum Candra. Bela tidak bertugas pada hari Senin maupun Jumat. Dini bertugas tepat sehari setelah Eko, dan Eko bertugas pada hari setelah jadwal Candra. Siapakah yang bertugas pada hari Selasa dan Kamis secara berturut-turut?",
+        "options": [
+          { "id": "a", "text": "Bela dan Eko" },
+          { "id": "b", "text": "Ardi dan Eko" },
+          { "id": "c", "text": "Bela dan Dini" },
+          { "id": "d", "text": "Candra dan Eko" },
+          { "id": "e", "text": "Eko dan Dini" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "a",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Karena Eko bertugas setelah Candra dan Dini tepat sehari setelah Eko, blok (Eko, Dini) berada di sebelah kanan Candra. Mengingat Ardi dua hari sebelum Candra, satu-satunya susunan 5 hari (Senin-Jumat) yang memuat Ardi(_, Candra) diikuti (Eko, Dini) adalah: Senin=Ardi, Rabu=Candra, Kamis=Eko, Jumat=Dini, sehingga Selasa=Bela (memenuhi syarat bukan Senin/Jumat). Jadi Selasa dan Kamis adalah Bela dan Eko.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "penalaran-analitis"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 14,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Dalam evaluasi kompetensi teknis, lima peserta (Fajar, Gita, Hadi, Intan, dan Joko) meraih skor yang seluruhnya berbeda. Skor Gita lebih tinggi daripada Hadi, tetapi masih di bawah skor Joko. Skor Fajar lebih rendah daripada Hadi, sedangkan skor Intan berada di antara skor Joko dan Gita. Peserta yang menempati urutan ketiga tertinggi adalah...",
+        "options": [
+          { "id": "a", "text": "Joko" },
+          { "id": "b", "text": "Intan" },
+          { "id": "c", "text": "Hadi" },
+          { "id": "d", "text": "Gita" },
+          { "id": "e", "text": "Fajar" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "d",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Dari syarat pertama dan kedua: Joko > Gita > Hadi > Fajar. Karena Intan berada di antara Joko dan Gita, urutan lengkap dari tertinggi ke terendah adalah: (1) Joko, (2) Intan, (3) Gita, (4) Hadi, (5) Fajar. Urutan ketiga tertinggi adalah Gita.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "penalaran-analitis"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 15,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Berapakah hasil dari operasi hitung berikut: 37,5% dari 640 + (3/5 x 250) - 12,5% dari 320?",
+        "options": [
+          { "id": "a", "text": "310" },
+          { "id": "b", "text": "350" },
+          { "id": "c", "text": "360" },
+          { "id": "d", "text": "390" },
+          { "id": "e", "text": "430" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "b",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Ubah persentase istimewa ke pecahan: 37,5% = 3/8 dan 12,5% = 1/8. Maka (3/8 x 640) + (3/5 x 250) - (1/8 x 320) = 240 + 150 - 40 = 350.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "numerik-hitung-cepat"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 16,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Tentukan bilangan berikutnya yang tepat untuk melanjutkan deret angka berikut: 6, 9, 15, 24, 39, 63, ...",
+        "options": [
+          { "id": "a", "text": "87" },
+          { "id": "b", "text": "96" },
+          { "id": "c", "text": "99" },
+          { "id": "d", "text": "102" },
+          { "id": "e", "text": "108" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "d",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Setiap suku mulai suku ketiga merupakan penjumlahan dua suku tepat sebelumnya (pola Fibonacci): 6+9=15, 9+15=24, 15+24=39, 24+39=63, sehingga suku berikutnya adalah 39+63 = 102.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "numerik-deret-angka"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 17,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Proyek digitalisasi arsip daerah direncanakan selesai oleh 16 operator dalam 15 hari. Setelah dikerjakan selama 5 hari, proses terhenti 2 hari akibat pemeliharaan server. Jika P menyatakan tambahan operator minimal agar target selesai tepat waktu dan Q = 5, hubungan yang tepat antara P dan Q adalah...",
+        "options": [
+          { "id": "a", "text": "Kuantitas P lebih besar daripada kuantitas Q" },
+          { "id": "b", "text": "Kuantitas P lebih kecil daripada kuantitas Q" },
+          { "id": "c", "text": "Kuantitas P sama besarnya dengan kuantitas Q" },
+          { "id": "d", "text": "Kuantitas P bernilai dua kali lipat kuantitas Q" },
+          { "id": "e", "text": "Hubungan P dan Q tidak dapat ditentukan dari data" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "b",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Total beban kerja = 16 x 15 = 240 orang-hari. Terlaksana 5 hari = 16 x 5 = 80 orang-hari, menyisakan 160 orang-hari. Sisa waktu efektif = 15 - 5 - 2 = 8 hari, sehingga butuh 160 / 8 = 20 operator. Tambahan operator P = 20 - 16 = 4 orang. Karena P = 4 dan Q = 5, maka P < Q.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "perbandingan-kuantitatif"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 18,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Kendaraan dinas A berangkat dari Kota P menuju Kota Q pada pukul 07.30 dengan kecepatan rata-rata 60 km/jam. Kendaraan dinas B berangkat melalui jalur yang sama dari Kota P pada pukul 08.15 dengan kecepatan rata-rata 80 km/jam. Pada pukul berapakah kendaraan B tepat menyusul kendaraan A?",
+        "options": [
+          { "id": "a", "text": "Pukul 09.45" },
+          { "id": "b", "text": "Pukul 10.15" },
+          { "id": "c", "text": "Pukul 10.30" },
+          { "id": "d", "text": "Pukul 10.45" },
+          { "id": "e", "text": "Pukul 11.00" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "c",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Selisih waktu keberangkatan 45 menit (0,75 jam), sehingga jarak awal A saat B berangkat adalah 60 x 0,75 = 45 km. Waktu susul = selisih jarak / selisih kecepatan = 45 / (80 - 60) = 2,25 jam = 2 jam 15 menit. Dihitung dari keberangkatan B: 08.15 + 02.15 = pukul 10.30.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "numerik-soal-cerita"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 19,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Rata-rata skor penilaian kinerja 24 pegawai di Bidang Pelayanan adalah 78. Setelah skor dari 6 pegawai pindahan digabungkan ke dalam kelompok tersebut, rata-rata keseluruhan meningkat menjadi 80. Berapakah rata-rata skor dari keenam pegawai pindahan tersebut?",
+        "options": [
+          { "id": "a", "text": "88" },
+          { "id": "b", "text": "86" },
+          { "id": "c", "text": "85" },
+          { "id": "d", "text": "84" },
+          { "id": "e", "text": "82" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "a",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Total nilai awal = 24 x 78 = 1.872. Total nilai gabungan 30 pegawai = 30 x 80 = 2.400. Jumlah nilai 6 pegawai pindahan = 2.400 - 1.872 = 528, sehingga rata-ratanya adalah 528 / 6 = 88.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "numerik-statistik"]
+      }
+    },
+    {
+      "sectionCode": "TIU",
+      "orderIndex": 20,
+      "interactionType": "single_choice",
+      "payload": {
+        "prompt": "Sebuah koperasi instansi membeli perangkat kerja dengan harga daftar Rp2.000.000,00 dan memperoleh diskon bertingkat sebesar 20% kemudian 10%. Apabila transaksi tersebut ditambah biaya pengiriman tetap Rp40.000,00, total dana yang harus dibayarkan koperasi adalah...",
+        "options": [
+          { "id": "a", "text": "Rp1.400.000,00" },
+          { "id": "b", "text": "Rp1.420.000,00" },
+          { "id": "c", "text": "Rp1.440.000,00" },
+          { "id": "d", "text": "Rp1.460.000,00" },
+          { "id": "e", "text": "Rp1.480.000,00" }
+        ]
+      },
+      "answerKey": {
+        "type": "exact_option",
+        "correctOptionId": "e",
+        "correctScore": 5,
+        "wrongScore": 0,
+        "emptyScore": 0
+      },
+      "explanationMd": "Harga setelah diskon 20% = 0,80 x Rp2.000.000,00 = Rp1.600.000,00. Diskon kedua 10% dihitung dari harga setelah diskon pertama: 0,90 x Rp1.600.000,00 = Rp1.440.000,00. Ditambah ongkos kirim Rp40.000,00 menghasilkan Rp1.480.000,00.",
+      "metadata": {
+        "tags": ["cpns-skd", "tiu", "numerik-aritmetika-sosial"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 21,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Seorang pemohon penyandang disabilitas netra datang seorang diri ke loket pelayanan tempat Anda bertugas, sedangkan formulir permohonan selama ini hanya tersedia dalam lembar cetak standar. Tindakan Anda yang paling tepat adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Meminta pemohon tersebut pulang terlebih dahulu agar kembali bersama anggota keluarga pendamping"
+          },
+          {
+            "id": "b",
+            "text": "Menyerahkan pengurusan pemohon kepada petugas keamanan sambil Anda melayani antrean berikutnya"
+          },
+          {
+            "id": "c",
+            "text": "Memandu pengisian secara lisan sesuai prosedur serta mengusulkan penyediaan akses layanan ramah"
+          },
+          {
+            "id": "d",
+            "text": "Membacakan isi formulir secara singkat lalu meminta pemohon mencari bantuan warga lain di ruang"
+          },
+          {
+            "id": "e",
+            "text": "Mengisikan seluruh data pemohon berdasarkan perkiraan pribadi agar antrean loket tetap bergerak"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 2, "b": 3, "c": 5, "d": 4, "e": 1 }
+      },
+      "explanationMd": "Indikator Pelayanan Publik: Opsi C (skor 5) memberikan layanan asistensi langsung yang akurat dan bermartabat sekaligus mendorong perbaikan sistemik aksesibilitas layanan publik.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "pelayanan-publik"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 22,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Keluhan seorang pelaku usaha mengenai keterlambatan penerbitan izin menjadi perbincangan luas di media sosial. Setelah ditelusuri, keterlambatan terjadi karena validasi teknis pada instansi mitra belum selesai. Langkah profesional Anda sebagai pengelola layanan adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menyampaikan klarifikasi status berkas secara santun dan segera berkoordinasi mempercepat validasi"
+          },
+          {
+            "id": "b",
+            "text": "Menyalahkan instansi mitra secara terbuka di kolom komentar agar publik tahu letak hambatannya"
+          },
+          {
+            "id": "c",
+            "text": "Mengabaikan unggahan tersebut sampai instansi mitra menyelesaikan proses verifikasi teknis mereka"
+          },
+          {
+            "id": "d",
+            "text": "Menghubungi pemohon secara pribadi melalui telepon untuk memintanya menghapus keluhan di internet"
+          },
+          {
+            "id": "e",
+            "text": "Meneruskan keluhan kepada pimpinan sambil menunggu arahan resmi sebelum mengecek posisi dokumen"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 5, "b": 1, "c": 2, "d": 3, "e": 4 }
+      },
+      "explanationMd": "Indikator Pelayanan Publik: Opsi A (skor 5) memadukan komunikasi publik yang transparan, santun, tanpa saling lempar tanggung jawab, disertai tindak lanjut koordinatif nyata untuk menuntaskan hambatan.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "pelayanan-publik"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 23,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Saat menyusun laporan capaian daerah, bidang Anda dan bidang tetangga memiliki angka statistik yang berbeda karena memakai metode pencatatan terpisah. Masing-masing staf enggan mengalah. Sikap Anda untuk menyelesaikan kebuntuan tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menggunakan data bidang Anda sendiri karena Anda paling memahami proses pengumpulan di lapangan"
+          },
+          {
+            "id": "b",
+            "text": "Mencantumkan kedua versi angka sekaligus tanpa penjelasan agar pimpinan memilih salah satunya"
+          },
+          {
+            "id": "c",
+            "text": "Mengikuti saja angka dari bidang tetangga tanpa verifikasi demi menghindari perdebatan panjang"
+          },
+          {
+            "id": "d",
+            "text": "Meminta bagian perencanaan menengahi perbedaan definisi data pada rapat evaluasi bulan depan"
+          },
+          {
+            "id": "e",
+            "text": "Memfasilitasi rekonsiliasi data bersama kedua tim untuk menyepakati satu rujukan indikator baku"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 2, "b": 3, "c": 1, "d": 4, "e": 5 }
+      },
+      "explanationMd": "Indikator Jejaring Kerja: Opsi E (skor 5) mengatasi ego sektoral secara kolaboratif dan segera melalui rekonsiliasi metodologi sehingga menghasilkan satu data yang valid dan disepakati bersama.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "jejaring-kerja"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 24,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Tenggat pelaporan terpadu tinggal satu hari, sedangkan satu instansi mitra belum mengirimkan lampiran data karena petugas penanggung jawabnya sedang bertugas di lapangan. Tindakan Anda agar kolaborasi dan ketepatan waktu tetap terjaga adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mengirim laporan dengan mengosongkan bagian instansi mitra disertai catatan kelalaian mereka"
+          },
+          {
+            "id": "b",
+            "text": "Menghubungi pejabat penghubung pengganti di instansi mitra serta menawarkan bantuan format olah"
+          },
+          {
+            "id": "c",
+            "text": "Mengisi lampiran tersebut memakai angka estimasi tahun lalu agar tabel laporan tampak lengkap"
+          },
+          {
+            "id": "d",
+            "text": "Meminta pimpinan Anda melayangkan surat teguran resmi kepada kepala instansi mitra hari itu"
+          },
+          {
+            "id": "e",
+            "text": "Mengirimkan pesan pengingat singkat lalu menunggu balasan petugas lapangan hingga batas waktu"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 2, "b": 5, "c": 1, "d": 3, "e": 4 }
+      },
+      "explanationMd": "Indikator Jejaring Kerja: Opsi B (skor 5) proaktif membangun komunikasi alternatif dengan kontak pengganti secara konstruktif dan membantu mempermudah penyelesaian data tanpa memanipulasi angka.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "jejaring-kerja"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 25,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Tim penyuluh kesehatan yang Anda pimpin mendapat penolakan halus dari warga desa adat karena jadwal dan cara penyampaian materi dianggap kurang menghormati tradisi musyawarah setempat. Langkah yang paling bijak Anda ambil adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tetap menjalankan jadwal penyuluhan sesuai surat tugas awal karena target waktu sangat ketat"
+          },
+          {
+            "id": "b",
+            "text": "Membatalkan program di desa tersebut dan mengalihkan anggaran ke desa lain yang lebih terbuka"
+          },
+          {
+            "id": "c",
+            "text": "Meminta aparat kecamatan mewajibkan warga hadir dalam balai pertemuan sesuai undangan resmi"
+          },
+          {
+            "id": "d",
+            "text": "Berdialog dengan tetua adat guna menyesuaikan waktu serta pendekatan materi dengan kearifan lokal"
+          },
+          {
+            "id": "e",
+            "text": "Menitipkan brosur kesehatan di kantor desa agar dibaca sendiri oleh masyarakat saat senggang"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 2, "b": 1, "c": 3, "d": 5, "e": 4 }
+      },
+      "explanationMd": "Indikator Sosial Budaya: Opsi D (skor 5) menunjukkan kepekaan empatik terhadap kearifan lokal dan membangun kemitraan dengan tokoh masyarakat sehingga tujuan kebijakan tercapai secara harmonis.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "sosial-budaya"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 26,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Di unit kerja Anda, beberapa staf terbiasa menuliskan nama pengguna dan kata sandi akun aplikasi kepegawaian di grup pesan singkat agar rekan lain mudah membantu saat mereka cuti. Sikap Anda terhadap kebiasaan tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mengedukasi risiko keamanan akun dan mengusulkan mekanisme delegasi wewenang resmi di aplikasi"
+          },
+          {
+            "id": "b",
+            "text": "Ikut membagikan kata sandi akun kerja Anda di grup agar dianggap kompak oleh rekan satu ruangan"
+          },
+          {
+            "id": "c",
+            "text": "Menjaga kerahasiaan akun pribadi sendiri tanpa mencampuri kebiasaan rekan kerja yang sudah lama"
+          },
+          {
+            "id": "d",
+            "text": "Menghapus pesan berisi kata sandi di ponsel pribadi sambil mengingatkan rekan secara lisan saja"
+          },
+          {
+            "id": "e",
+            "text": "Melaporkan seluruh rekan satu ruangan ke inspektorat tanpa memberi peringatan lebih dahulu"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 5, "b": 1, "c": 3, "d": 4, "e": 2 }
+      },
+      "explanationMd": "Indikator TIK: Opsi A (skor 5) menegakkan tata kelola keamanan informasi secara edukatif sekaligus memberikan solusi fungsional berupa fitur pendelegasian akses berjenjang yang sah.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "teknologi-informasi-dan-komunikasi"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 27,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Penerapan naskah dinas elektronik di kantor Anda berjalan lambat karena sebagian pegawai masih mencetak draf surat berulang kali untuk koreksi manual sebelum mengunggahnya. Kontribusi terbaik Anda untuk mengoptimalkan transformasi digital tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mengikuti alur koreksi kertas tersebut agar draf surat yang Anda ajukan lekas diparaf atasan"
+          },
+          {
+            "id": "b",
+            "text": "Mengeluhkan pemborosan kertas di ruang kerja karena rekan lain enggan berubah ke cara digital"
+          },
+          {
+            "id": "c",
+            "text": "Meminta tim pengelola sistem menonaktifkan seluruh mesin pencetak di ruangan mulai minggu ini"
+          },
+          {
+            "id": "d",
+            "text": "Menyusun panduan ringkas fitur revisi daring dan mempraktikkannya bersama tim secara bertahap"
+          },
+          {
+            "id": "e",
+            "text": "Meneruskan tautan buku manual aplikasi setebal ratusan halaman ke grup kerja untuk dipelajari"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 2, "b": 1, "c": 3, "d": 5, "e": 4 }
+      },
+      "explanationMd": "Indikator TIK: Opsi D (skor 5) mempercepat adopsi teknologi secara praktis dan kolaboratif melalui panduan mikro dan pendampingan langsung pada fitur review digital.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "teknologi-informasi-dan-komunikasi"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 28,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Sebuah vendor perangkat teknologi yang sedang mengikuti tahapan evaluasi pengadaan di kantor Anda menawarkan tiket serta akomodasi gratis untuk menghadiri konferensi industri di luar kota. Respons profesional yang wajib Anda ambil adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menerima undangan tersebut karena materi konferensinya relevan bagi peningkatan wawasan teknis"
+          },
+          {
+            "id": "b",
+            "text": "Menolak tawaran secara sopan sesuai aturan gratifikasi dan melaporkannya kepada unit kepatuhan"
+          },
+          {
+            "id": "c",
+            "text": "Meminta vendor mengalihkan kuota tiket tersebut kepada staf magang yang tidak menilai dokumen"
+          },
+          {
+            "id": "d",
+            "text": "Menolak akomodasi hotelnya saja, tetapi tetap menerima tiket masuk konferensi dari pihak vendor"
+          },
+          {
+            "id": "e",
+            "text": "Menolak tawaran secara lisan saat itu juga tanpa merasa perlu mencatatnya pada laporan internal"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 1, "b": 5, "c": 2, "d": 3, "e": 4 }
+      },
+      "explanationMd": "Indikator Profesionalisme: Opsi B (skor 5) menjaga objektivitas jabatan dari potensi gratifikasi dengan menolak secara santun serta mendokumentasikan penolakan melalui Unit Pengendalian Gratifikasi (UPG).",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "profesionalisme"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 29,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Dua jam sebelum rapat evaluasi lintas dinas dimulai, rekan yang seharusnya memaparkan kajian teknis mendadak dilarikan ke rumah sakit dan atasan menunjuk Anda menggantikannya. Tindakan Anda menghadapi penugasan mendadak tersebut adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Meminta atasan menunda rapat lintas dinas hingga rekan penyusun materi pulih dan kembali masuk"
+          },
+          {
+            "id": "b",
+            "text": "Hadir dalam rapat hanya untuk membacakan salindia apa adanya tanpa membuka sesi tanya jawab"
+          },
+          {
+            "id": "c",
+            "text": "Menolak penugasan tersebut secara jujur karena khawatir salah menjawab pertanyaan peserta rapat"
+          },
+          {
+            "id": "d",
+            "text": "Menghubungi rekan yang sedang dirawat di rumah sakit agar menjelaskan seluruh isi materi rinci"
+          },
+          {
+            "id": "e",
+            "text": "Mempelajari ringkasan data utama bersama anggota tim teknis lalu memaparkannya secara terukur"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 3, "b": 4, "c": 1, "d": 2, "e": 5 }
+      },
+      "explanationMd": "Indikator Profesionalisme: Opsi E (skor 5) menunjukkan kesiapsiagaan, penguasaan substansi cepat bersama tim pendukung tanpa mengganggu rekan yang sakit, serta tanggung jawab menjaga kelancaran agenda organisasi.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "profesionalisme"]
+      }
+    },
+    {
+      "sectionCode": "TKP",
+      "orderIndex": 30,
+      "interactionType": "weighted_choice",
+      "payload": {
+        "prompt": "Dalam grup percakapan pegawai, seorang rekan membagikan pesan berantai yang memuat tuduhan tak berdasar serta ajakan mempersulit layanan administrasi bagi kelompok masyarakat berlatar tertentu. Sikap Anda sebagai ASN pemersatu bangsa adalah...",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keluar dari grup percakapan tersebut agar tidak terseret dalam perdebatan yang sensitif di kantor"
+          },
+          {
+            "id": "b",
+            "text": "Membiarkan pesan itu berlalu karena menganggapnya sekadar opini pribadi di luar jam pelayanan"
+          },
+          {
+            "id": "c",
+            "text": "Mengingatkan prinsip layanan nondiskriminatif secara santun serta melapor jika ajakan berlanjut"
+          },
+          {
+            "id": "d",
+            "text": "Membalas pesan tersebut dengan kemarahan terbuka di grup agar rekan itu merasa malu di kantor"
+          },
+          {
+            "id": "e",
+            "text": "Menegur rekan tersebut lewat pesan pribadi agar lebih berhati-hati meneruskan kabar belum jelas"
+          }
+        ]
+      },
+      "answerKey": {
+        "type": "weighted_options",
+        "weights": { "a": 2, "b": 1, "c": 5, "d": 3, "e": 4 }
+      },
+      "explanationMd": "Indikator Anti Radikalisme: Opsi C (skor 5) menegaskan kembali kode etik ASN sebagai perekat dan pemersatu bangsa yang wajib melayani seluruh warga tanpa diskriminasi, disertai eskalasi berjenjang sesuai prosedur disiplin bila pelanggaran berlanjut.",
+      "metadata": {
+        "tags": ["cpns-skd", "tkp", "anti-radikalisme"]
+      }
+    }
+  ]
+}

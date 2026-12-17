@@ -142,8 +142,19 @@ async function seed() {
   for (const question of SEED_QUESTIONS) {
     await db
       .insert(schema.questions)
-      .values(question)
-      .onConflictDoNothing({ target: schema.questions.id });
+      .values({
+        ...question,
+        metadata: question.metadata ?? {},
+      })
+      .onConflictDoUpdate({
+        target: schema.questions.id,
+        set: {
+          payload: question.payload,
+          answerKey: question.answerKey,
+          explanationMd: question.explanationMd,
+          metadata: question.metadata ?? {},
+        },
+      });
   }
 
   for (const token of SEED_ACCESS_TOKENS) {
