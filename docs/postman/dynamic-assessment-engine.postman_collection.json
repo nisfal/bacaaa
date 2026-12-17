@@ -1,0 +1,731 @@
+{
+  "info": {
+    "_postman_id": "d4e8a9c1-7b3f-4e2a-9c5d-1a2b3c4d5e6f",
+    "name": "Dynamic Assessment Engine API",
+    "description": "Koleksi Postman v2.1 lengkap untuk Dynamic Assessment Engine Platform (CPNS/CAT, Psikologi DISC/MBTI/Kraepelin, Tes Anak, Multi-Tenant B2C & B2B).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" },
+    { "key": "orgId", "value": "org_bimbel_nusantara", "type": "string" },
+    { "key": "assessmentId", "value": "asm_cpns_skd_2026", "type": "string" },
+    { "key": "assessmentSlug", "value": "tryout-cpns-skd-nasional-batch-1", "type": "string" },
+    { "key": "attemptId", "value": "att_01JFK99100", "type": "string" },
+    { "key": "gatewayOrderId", "value": "ORD-20261217-88001", "type": "string" },
+    { "key": "accessTokenCode", "value": "BIMBEL-CPNS-2026-X9K2", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Organization (Multi-Tenant)",
+      "description": "Autentikasi Better Auth dan manajemen organisasi / tenant B2B.",
+      "item": [
+        {
+          "name": "Register Pengguna",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.token) pm.collectionVariables.set('accessToken', json.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"PasswordKuat123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/sign-up/email",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "sign-up", "email"]
+            },
+            "description": "Mendaftarkan akun peserta baru menggunakan email dan password."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"token\": \"eyJhbGciOi...\",\n  \"user\": {\n    \"id\": \"usr_01JFK001\",\n    \"name\": \"Budi Santoso\",\n    \"email\": \"budi@example.com\",\n    \"emailVerified\": false,\n    \"createdAt\": \"2026-12-17T04:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login Pengguna",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.token) pm.collectionVariables.set('accessToken', json.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"PasswordKuat123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/sign-in/email",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "sign-in", "email"]
+            },
+            "description": "Masuk dengan email dan password; otomatis menyimpan accessToken ke collection variable."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Active Session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/get-session",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "get-session"]
+            },
+            "description": "Mengambil profil pengguna dan activeOrganizationId saat ini."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Organization (B2B Tenant)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.id) pm.collectionVariables.set('orgId', json.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bimbel Nusantara CPNS\",\n  \"slug\": \"bimbel-nusantara\",\n  \"metadata\": {\n    \"branding\": {\n      \"logoUrl\": \"https://cdn.domainanda.com/org/bimbel-nusantara.webp\",\n      \"primaryColor\": \"#0F4C81\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/organization/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "organization", "create"]
+            },
+            "description": "Membuat tenant organisasi B2B baru (bimbel, sekolah, atau HRD perusahaan)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Public Catalog & Assessments",
+      "description": "Endpoint publik untuk katalog SEO dan detail produk tes.",
+      "item": [
+        {
+          "name": "List Public Assessments",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assessments?category=cpns&page=1&limit=12",
+              "host": ["{{baseUrl}}"],
+              "path": ["assessments"],
+              "query": [
+                { "key": "category", "value": "cpns", "description": "cpns | psychology | kids" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "12" }
+              ]
+            },
+            "description": "Daftar tes publik terpublikasi dengan filter kategori domain."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assessment Detail by Slug",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assessments/{{assessmentSlug}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["assessments", "{{assessmentSlug}}"]
+            },
+            "description": "Detail aturan tes, behavior_config, sub-tes (sections), dan harga unlock laporan."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Exam Lifecycle & Offline Sync",
+      "description": "Alur ujian end-to-end dengan server-side timer authority, isolasi kunci jawaban, batch auto-save, dan anti-cheat telemetry.",
+      "item": [
+        {
+          "name": "Start Attempt (Lock Server Timer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.attemptId) {",
+                  "    pm.collectionVariables.set('attemptId', json.data.attemptId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assessmentId\": \"{{assessmentId}}\",\n  \"accessTokenCode\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attempts/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "start"]
+            },
+            "description": "Memulai sesi ujian, mengunci started_at dan expires_at di PostgreSQL + Upstash Redis, lalu mengembalikan soal tanpa answer_key."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"attemptId\": \"att_01JFK99100\",\n    \"assessmentId\": \"asm_cpns_skd_2026\",\n    \"status\": \"in_progress\",\n    \"uiTheme\": \"formal\",\n    \"startedAt\": \"2026-12-17T04:10:00.000Z\",\n    \"expiresAt\": \"2026-12-17T05:50:00.000Z\",\n    \"graceSeconds\": 15,\n    \"questions\": []\n  },\n  \"meta\": {\n    \"requestId\": \"req_01JFK99101\",\n    \"serverNow\": \"2026-12-17T04:10:00.120Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Active Attempt State (Resume & Clock Sync)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/attempts/{{attemptId}}/state",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "{{attemptId}}", "state"]
+            },
+            "description": "Mengambil sisa waktu terverifikasi server (serverNow) dan jawaban tersimpan untuk memulihkan sesi setelah refresh/pindah perangkat."
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Sync Answers — CPNS (Single & Weighted Choice)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientSyncedAt\": \"2026-12-17T04:16:28.000Z\",\n  \"answers\": [\n    {\n      \"questionId\": \"q_twk_001\",\n      \"response\": { \"type\": \"single_choice\", \"optionId\": \"c\" },\n      \"isFlagged\": false,\n      \"timeSpentMs\": 18400\n    },\n    {\n      \"questionId\": \"q_tkp_045\",\n      \"response\": { \"type\": \"weighted_choice\", \"optionId\": \"a\" },\n      \"isFlagged\": true,\n      \"timeSpentMs\": 31200\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attempts/{{attemptId}}/answers",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "{{attemptId}}", "answers"]
+            },
+            "description": "Idempotent batch upsert jawaban CPNS dengan validasi server timer + grace 15 detik."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"syncedCount\": 2,\n    \"remainingSeconds\": 5610\n  },\n  \"meta\": {\n    \"requestId\": \"req_01JFK99310\",\n    \"serverNow\": \"2026-12-17T04:16:30.000Z\"\n  }\n}"
+            },
+            {
+              "name": "410 Gone (Expired)",
+              "status": "Gone",
+              "code": 410,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"ATTEMPT_EXPIRED\",\n    \"message\": \"Sesi ujian telah melewati batas waktu server dan tidak lagi menerima perubahan jawaban.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Batch Sync Answers — Psikologi DISC (Forced Choice)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientSyncedAt\": \"2026-12-17T04:20:05.000Z\",\n  \"answers\": [\n    {\n      \"questionId\": \"q_disc_001\",\n      \"response\": {\n        \"type\": \"forced_choice\",\n        \"mostOptionId\": \"a\",\n        \"leastOptionId\": \"d\"\n      },\n      \"isFlagged\": false,\n      \"timeSpentMs\": 9500\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attempts/{{attemptId}}/answers",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "{{attemptId}}", "answers"]
+            },
+            "description": "Contoh batch sync untuk tes psikologi ipsative/forced-choice (MOST & LEAST)."
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Sync Answers — Kraepelin & Tes Anak",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientSyncedAt\": \"2026-12-17T04:25:10.000Z\",\n  \"answers\": [\n    {\n      \"questionId\": \"q_kraepelin_col_01\",\n      \"response\": {\n        \"type\": \"speed_grid\",\n        \"columnIndex\": 1,\n        \"entries\": [7, 3, 9, 0, 5, 8, 2],\n        \"durationMs\": 15000\n      },\n      \"isFlagged\": false,\n      \"timeSpentMs\": 15000\n    },\n    {\n      \"questionId\": \"q_kids_calistung_03\",\n      \"response\": {\n        \"type\": \"drag_drop\",\n        \"pairs\": [\n          { \"itemId\": \"img_apel\", \"targetId\": \"slot_huruf_a\" },\n          { \"itemId\": \"img_bola\", \"targetId\": \"slot_huruf_b\" }\n        ]\n      },\n      \"isFlagged\": false,\n      \"timeSpentMs\": 22100\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attempts/{{attemptId}}/answers",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "{{attemptId}}", "answers"]
+            },
+            "description": "Contoh batch sync untuk tes kecepatan Kraepelin (speed_grid) dan asesmen anak (drag_drop)."
+          },
+          "response": []
+        },
+        {
+          "name": "Report Anti-Cheat Telemetry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"tab_switch\",\n  \"occurredAt\": \"2026-12-17T04:22:11.000Z\",\n  \"metadata\": {\n    \"visibilityState\": \"hidden\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attempts/{{attemptId}}/telemetry",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "{{attemptId}}", "telemetry"]
+            },
+            "description": "Mencatat perpindahan tab atau keluar fullscreen saat mode anti-cheat aktif."
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Attempt (Finalize & Trigger Scoring)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submissionReason\": \"manual\",\n  \"finalAnswers\": [\n    {\n      \"questionId\": \"q_tkp_110\",\n      \"response\": { \"type\": \"weighted_choice\", \"optionId\": \"e\" },\n      \"isFlagged\": false,\n      \"timeSpentMs\": 14000\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attempts/{{attemptId}}/submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["attempts", "{{attemptId}}", "submit"]
+            },
+            "description": "Menyelesaikan ujian, mengunci sesi secara atomik di Redis, dan memicu background job scoring + PDF report."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Results, Leaderboard & Private PDF",
+      "description": "Hasil evaluasi dinamis per strategi, live ranking Redis, dan unduh PDF privat R2.",
+      "item": [
+        {
+          "name": "Get Attempt Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/results/{{attemptId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["results", "{{attemptId}}"]
+            },
+            "description": "Mengambil skor/breakdown/profil naratif. Pembahasan lengkap hanya terbuka jika user memiliki entitlement."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Private PDF Signed Download URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/results/{{attemptId}}/pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["results", "{{attemptId}}", "pdf"]
+            },
+            "description": "Mengembalikan presigned GET URL Cloudflare R2 berdurasi 5 menit setelah memverifikasi entitlement."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Live Leaderboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leaderboards/{{assessmentSlug}}?scope=national&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["leaderboards", "{{assessmentSlug}}"],
+              "query": [
+                { "key": "scope", "value": "national", "description": "national | organization" },
+                { "key": "limit", "value": "50" }
+              ]
+            },
+            "description": "Mengambil ranking dari Upstash Redis Sorted Set (ZSET)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Payments, Entitlements & B2B Redeem",
+      "description": "Monetisasi B2C (QRIS/VA unlock laporan), top-up kredit B2B, webhook Midtrans/Xendit, dan redeem kode akses cohort.",
+      "item": [
+        {
+          "name": "Checkout — B2C Unlock Report / Pembahasan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.gatewayOrderId) {",
+                  "    pm.collectionVariables.set('gatewayOrderId', json.data.gatewayOrderId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"b2c_report_unlock\",\n  \"resourceId\": \"{{attemptId}}\",\n  \"paymentMethod\": \"qris\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payments/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["payments", "checkout"]
+            },
+            "description": "Membuat transaksi pembayaran QRIS/VA untuk membuka pembahasan soal CPNS atau laporan PDF Psikologi."
+          },
+          "response": []
+        },
+        {
+          "name": "Checkout — B2B Credit Top-Up",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Organization-Id", "value": "{{orgId}}" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"b2b_credit_topup\",\n  \"organizationId\": \"{{orgId}}\",\n  \"creditPackageCode\": \"B2B_500_SEATS\",\n  \"paymentMethod\": \"va_bca\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payments/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["payments", "checkout"]
+            },
+            "description": "Pembelian paket kuota kredit peserta untuk organisasi B2B."
+          },
+          "response": []
+        },
+        {
+          "name": "Payment Webhook (Midtrans Simulation)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transaction_status\": \"settlement\",\n  \"order_id\": \"{{gatewayOrderId}}\",\n  \"status_code\": \"200\",\n  \"gross_amount\": \"49000.00\",\n  \"payment_type\": \"qris\",\n  \"signature_key\": \"replace-with-sha512-signature\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payments/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["payments", "webhook"]
+            },
+            "description": "Simulasi callback webhook dari Midtrans untuk mengaktifkan entitlement atau mengisi saldo credit_ledger."
+          },
+          "response": []
+        },
+        {
+          "name": "Redeem B2B Access Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{accessTokenCode}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/redeem",
+              "host": ["{{baseUrl}}"],
+              "path": ["redeem"]
+            },
+            "description": "Menukarkan kode akses B2B dari bimbel/sekolah/HRD untuk mendapatkan akses ujian dengan branding organisasi."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Studio CMS & B2B Admin",
+      "description": "Endpoint authoring soal, konfigurasi tes dinamis, kode akses cohort B2B, saldo kredit, dan presigned upload Cloudflare R2.",
+      "item": [
+        {
+          "name": "Create Assessment (Kids / Playful Example)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.id) {",
+                  "    pm.collectionVariables.set('assessmentId', json.data.id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Organization-Id", "value": "{{orgId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"tes-kesiapan-calistung-usia-5-6\",\n  \"title\": \"Asesmen Kesiapan Calistung Usia 5-6 Tahun\",\n  \"category\": \"kids\",\n  \"uiTheme\": \"playful\",\n  \"scoringStrategy\": \"rubric_developmental\",\n  \"durationSeconds\": 1800,\n  \"priceIdr\": 0,\n  \"reportPriceIdr\": 35000,\n  \"behaviorConfig\": {\n    \"strictTimer\": false,\n    \"allowBackNavigation\": false,\n    \"allowFlagUncertain\": false,\n    \"showInstantFeedback\": true,\n    \"randomizeQuestions\": false,\n    \"randomizeOptions\": false,\n    \"requireFullscreen\": false,\n    \"maxTabSwitches\": null,\n    \"autoSubmitOnExpire\": false\n  },\n  \"scoringConfig\": {\n    \"domains\": [\"literasi_awal\", \"numerasi_awal\", \"motorik_visual\"],\n    \"bands\": [\n      { \"label\": \"Perlu Stimulasi Tambahan\", \"minRatio\": 0, \"maxRatio\": 0.49 },\n      { \"label\": \"Mulai Berkembang\", \"minRatio\": 0.5, \"maxRatio\": 0.79 },\n      { \"label\": \"Berkembang Sesuai Harapan\", \"minRatio\": 0.8, \"maxRatio\": 1.0 }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/studio/assessments",
+              "host": ["{{baseUrl}}"],
+              "path": ["studio", "assessments"]
+            },
+            "description": "Membuat definisi tes baru dengan tema, behavior flags, dan strategi scoring tanpa hardcode."
+          },
+          "response": []
+        },
+        {
+          "name": "Update / Publish Assessment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Organization-Id", "value": "{{orgId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\",\n  \"isPublic\": true,\n  \"reportPriceIdr\": 39000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/studio/assessments/{{assessmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["studio", "assessments", "{{assessmentId}}"]
+            },
+            "description": "Mempublikasikan tes ke katalog atau memperbarui konfigurasi/harga."
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Import Questions (Zod-Validated JSONB)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Organization-Id", "value": "{{orgId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"replaceExisting\": false,\n  \"questions\": [\n    {\n      \"sectionCode\": \"DISC_MAIN\",\n      \"orderIndex\": 1,\n      \"interactionType\": \"forced_choice\",\n      \"payload\": {\n        \"prompt\": \"Pilih pernyataan yang PALING dan PALING TIDAK menggambarkan diri Anda:\",\n        \"media\": { \"imageUrl\": null, \"audioUrl\": null },\n        \"options\": [\n          { \"id\": \"a\", \"text\": \"Cepat mengambil keputusan\" },\n          { \"id\": \"b\", \"text\": \"Mudah bergaul dengan orang baru\" },\n          { \"id\": \"c\", \"text\": \"Sabar dan konsisten menjaga rutinitas\" },\n          { \"id\": \"d\", \"text\": \"Teliti memeriksa setiap detail aturan\" }\n        ]\n      },\n      \"answerKey\": {\n        \"type\": \"dimension_weights\",\n        \"mostWeights\": {\n          \"a\": { \"D\": 2 },\n          \"b\": { \"I\": 2 },\n          \"c\": { \"S\": 2 },\n          \"d\": { \"C\": 2 }\n        },\n        \"leastWeights\": {\n          \"a\": { \"D\": -1 },\n          \"b\": { \"I\": -1 },\n          \"c\": { \"S\": -1 },\n          \"d\": { \"C\": -1 }\n        }\n      },\n      \"explanationMd\": null\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/studio/assessments/{{assessmentId}}/questions/import",
+              "host": ["{{baseUrl}}"],
+              "path": ["studio", "assessments", "{{assessmentId}}", "questions", "import"]
+            },
+            "description": "Import soal massal secara atomik ke tabel questions (payload dipisah dari answerKey)."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate B2B Cohort Access Tokens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.tokens && json.data.tokens[0]) {",
+                  "    pm.collectionVariables.set('accessTokenCode', json.data.tokens[0].code);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Organization-Id", "value": "{{orgId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assessmentId\": \"{{assessmentId}}\",\n  \"prefix\": \"BIMBEL-CPNS-2026\",\n  \"quantity\": 1,\n  \"maxUsesPerCode\": 100,\n  \"expiresAt\": \"2027-01-31T16:59:59.000Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/studio/cohorts/tokens",
+              "host": ["{{baseUrl}}"],
+              "path": ["studio", "cohorts", "tokens"]
+            },
+            "description": "Membuat kode akses peserta B2B dan mengalokasikan kredit organisasi secara atomik."
+          },
+          "response": []
+        },
+        {
+          "name": "Get B2B Credit Balance & Ledger",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Organization-Id", "value": "{{orgId}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/studio/credits",
+              "host": ["{{baseUrl}}"],
+              "path": ["studio", "credits"]
+            },
+            "description": "Menampilkan saldo kredit B2B dan riwayat buku besar (credit_ledger) yang append-only."
+          },
+          "response": []
+        },
+        {
+          "name": "Presign Media Upload (Cloudflare R2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Organization-Id", "value": "{{orgId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileName\": \"soal-figural-01.webp\",\n  \"contentType\": \"image/webp\",\n  \"fileSizeBytes\": 184320,\n  \"folder\": \"questions/media\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/media/presign",
+              "host": ["{{baseUrl}}"],
+              "path": ["media", "presign"]
+            },
+            "description": "Menerbitkan presigned PUT URL agar browser dapat mengunggah gambar figural CPNS atau audio tes anak langsung ke Cloudflare R2."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. System & Background Jobs",
+      "description": "Endpoint kesehatan sistem dan integrasi Inngest.",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Memeriksa konektivitas aplikasi, PostgreSQL, dan Upstash Redis."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"status\": \"ok\",\n    \"services\": {\n      \"database\": \"up\",\n      \"redis\": \"up\"\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
