@@ -49,9 +49,9 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* 1. Wayfarer Full-Bleed Hero with Camera Parallax & Bottom Glass Fact Band */}
+      {/* 1. Wayfarer Full-Bleed Hero with Camera Parallax & Transparent Header */}
       <WayfarerHeroParallax
-        className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden bg-[#2A231D] text-[#FFF4E6]"
+        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#2A231D] text-[#FFF4E6] pt-[84px]"
         background={
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,8 +74,8 @@ export default async function HomePage() {
             <span>Dynamic Assessment Engine</span>
           </div>
 
-          <h1 className="font-display text-balance text-[clamp(48px,7.5vw,116px)] leading-[0.88] tracking-[-0.025em] text-[#FFF4E6] drop-shadow-[0_14px_40px_rgba(20,10,4,0.42)]">
-            Satu mesin ujian untuk semua asesmen.
+          <h1 className="font-display text-balance text-[clamp(64px,11.5vw,180px)] leading-[0.86] tracking-[-0.025em] text-[#FFF4E6] drop-shadow-[0_14px_40px_rgba(20,10,4,0.42)]">
+            Ujian tenang.
           </h1>
 
           <p className="text-pretty max-w-[44ch] text-[18px] sm:text-[20px] font-medium leading-[1.38] text-[#FFF4E6]/90 drop-shadow-[0_2px_20px_rgba(30,14,4,0.5)]">
@@ -249,37 +249,63 @@ export default async function HomePage() {
               <Link
                 key={item.id}
                 href={`/tes/${item.slug}`}
-                className="hover-lift group flex min-h-[236px] flex-col justify-between rounded-[22px] border border-[rgba(27,24,20,0.12)] bg-[#FFF4E6] p-6 focus-ring-wayfarer"
+                className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[6px] bg-[#2A231D] text-[#FFF4E6] focus-ring-wayfarer"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#656058]">
-                    <FourPointStar size={8} className="bg-[#A4461F]" />
-                    <span>{cat.label}</span>
-                  </span>
-                  <span className="font-mono text-[11px] text-[#656058]">
-                    {item.scoringStrategy}
-                  </span>
+                {/* Background photo that scales 1.03 over 1200ms on hover */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`https://picsum.photos/seed/${item.slug}/1200/800`}
+                  alt={item.title}
+                  className="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-b from-[rgba(20,12,6,0.55)] via-transparent to-[rgba(20,12,6,0.88)]"
+                />
+
+                {/* Top dark-glass hairline band */}
+                <div className="relative z-10 grid grid-cols-3 border-b border-[rgba(255,244,230,0.24)] bg-[rgba(20,12,6,0.34)] backdrop-blur-[12px]">
+                  <div className="px-4 py-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                      Kategori
+                    </p>
+                    <p className="mt-0.5 text-[14px] font-semibold text-[#FFF4E6]">
+                      {cat.label}
+                    </p>
+                  </div>
+                  <div className="border-l border-[rgba(255,244,230,0.24)] px-4 py-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                      Durasi
+                    </p>
+                    <p className="mt-0.5 text-[14px] font-semibold text-[#FFF4E6] tabular-nums">
+                      {item.questionCount} soal · {formatDurationHuman(item.durationSeconds)}
+                    </p>
+                  </div>
+                  <div className="border-l border-[rgba(255,244,230,0.24)] px-4 py-3.5 text-right">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                      Biaya
+                    </p>
+                    <p className="mt-0.5 text-[14px] font-semibold text-[#FFF4E6] tabular-nums">
+                      {formatIdr(item.priceIdr)}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-auto pt-6 space-y-2">
-                  <h3 className="font-display text-[26px] leading-[1.08] text-[#1B1814] group-hover:text-[#A4461F] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-pretty line-clamp-2 text-[15px] leading-[1.45] text-[#656058]">
-                    {item.description}
-                  </p>
-                </div>
+                {/* Foot band with Gloock title & 52px outlined circle arrow */}
+                <div className="relative z-10 flex items-end justify-between gap-4 p-6 sm:p-7">
+                  <div className="space-y-2">
+                    <h3 className="font-display text-[clamp(28px,3vw,42px)] leading-[0.98] text-[#FFF4E6]">
+                      {item.title}
+                    </h3>
+                    <p className="text-pretty line-clamp-2 max-w-[44ch] text-[15px] leading-[1.45] text-[#FFF4E6]/85">
+                      {item.description}
+                    </p>
+                  </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[rgba(27,24,20,0.12)] pt-4 text-[14px]">
-                  <span className="tabular-nums text-[#656058]">
-                    {item.questionCount} butir ·{" "}
-                    {formatDurationHuman(item.durationSeconds)}
-                  </span>
-                  <span className="inline-flex items-center gap-2 font-semibold text-[#1B1814] tabular-nums">
-                    <span>{formatIdr(item.priceIdr)}</span>
+                  <span className="inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[rgba(255,244,230,0.45)] text-[#FFF4E6] transition-colors duration-200 group-hover:bg-[#FFF4E6] group-hover:text-[#1B1814]">
                     <ArrowRightIcon
-                      size={15}
-                      className="transition-transform duration-200 group-hover:translate-x-1"
+                      size={18}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
                     />
                   </span>
                 </div>
