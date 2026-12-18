@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Trophy } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/ui/badge";
 import { Surface } from "@/components/ui/surface";
+import {
+  ArrowRightIcon,
+  FourPointStar,
+} from "@/components/ui/WayfarerIcons";
 import { examRedis } from "@/lib/redis";
 import { getCurrentSession } from "@/lib/session";
 import { formatDurationHuman } from "@/lib/utils";
@@ -25,81 +28,90 @@ export default async function LeaderboardPage({
   const board = await examRedis.getLeaderboard(slug, 50, user?.id);
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E]">
-            <Trophy size={16} weight="fill" />
+    <div className="mx-auto max-w-5xl space-y-8">
+      <div className="flex flex-col gap-5 border-b border-[rgba(27,24,20,0.12)] pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#A4461F]">
+            <FourPointStar size={11} className="bg-[#A4461F]" />
             <span>Peringkat Live Redis ZSET</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+          <h1 className="font-display text-[clamp(32px,4vw,52px)] leading-[0.98] tracking-[-0.02em] text-[#1B1814]">
             {bundle.assessment.title}
           </h1>
-          <p className="text-sm text-[#52525B]">
+          <p className="text-[15px] text-[#656058] tabular-nums">
             Total peserta tercatat: {board.totalParticipants} orang.
           </p>
         </div>
 
         <Link
           href={`/tes/${bundle.assessment.slug}`}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F766E] px-4 text-sm font-medium text-white hover:bg-[#0D5F59]"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#1B1814] px-[22px] text-[15px] font-semibold text-[#FFF4E6] hover:bg-[#000000] focus-ring-wayfarer"
         >
-          <span>Ikuti Tryout Ini</span>
-          <ArrowRight size={15} weight="bold" />
+          <span>Ikuti tryout ini</span>
+          <ArrowRightIcon size={15} />
         </Link>
       </div>
 
       {board.myRank && (
-        <Surface className="p-4 bg-[#E6F4F1] border-[#A7D7C5] flex items-center justify-between">
-          <span className="text-sm font-medium text-[#0F5E57]">
-            Posisi Anda Saat Ini
+        <Surface className="flex flex-wrap items-center justify-between gap-4 border-[#A4461F]/40 px-6 py-4">
+          <span className="text-[15px] font-semibold text-[#1B1814]">
+            Posisi Anda saat ini
           </span>
-          <span className="font-mono text-base font-bold text-[#0F5E57]">
-            Peringkat #{board.myRank.rank} | Skor {board.myRank.score}
+          <span className="font-display text-[24px] leading-none text-[#A4461F] tabular-nums">
+            Peringkat #{board.myRank.rank} · Skor {board.myRank.score}
           </span>
         </Surface>
       )}
 
-      <Surface className="overflow-hidden">
-        <div className="grid grid-cols-[64px_1fr_100px_110px_110px] border-b border-[#E5E5E3] bg-[#F7F6F3] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#52525B]">
-          <span>Rank</span>
-          <span>Peserta</span>
-          <span className="text-right">Skor</span>
-          <span className="text-right">Durasi</span>
-          <span className="text-right">Status</span>
-        </div>
+      {/* Square data board divided by hairlines */}
+      <div className="overflow-x-auto border-y border-[rgba(27,24,20,0.12)] bg-[#FFF4E6]">
+        <div className="min-w-[540px]">
+          <div className="grid grid-cols-[64px_1fr_100px_110px_110px] border-b border-[rgba(27,24,20,0.12)] bg-[#EDE2D1] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#656058]">
+            <span>Rank</span>
+            <span>Peserta</span>
+            <span className="text-right">Skor</span>
+            <span className="text-right">Durasi</span>
+            <span className="text-right">Status</span>
+          </div>
 
-        <div className="divide-y divide-[#E5E5E3]">
-          {board.entries.map((entry) => (
-            <div
-              key={entry.memberId}
-              className="grid grid-cols-[64px_1fr_100px_110px_110px] items-center px-5 py-3.5 text-sm"
-            >
-              <span className="font-mono font-bold text-[#111111]">
-                #{entry.rank}
-              </span>
-              <span className="font-medium text-[#111111] truncate pr-2">
-                {entry.displayName}
-              </span>
-              <span className="text-right font-mono font-bold text-[#0F766E]">
-                {entry.score}
-              </span>
-              <span className="text-right text-xs text-[#71717A]">
-                {formatDurationHuman(entry.durationSeconds)}
-              </span>
-              <div className="flex justify-end">
-                {entry.passed === true ? (
-                  <Badge tone="green">Lulus</Badge>
-                ) : entry.passed === false ? (
-                  <Badge tone="rose">Belum</Badge>
-                ) : (
-                  <Badge tone="neutral">Selesai</Badge>
-                )}
+          <div className="divide-y divide-[rgba(27,24,20,0.12)]">
+            {board.entries.length === 0 ? (
+              <div className="px-5 py-12 text-center text-[15px] text-[#656058]">
+                Belum ada peserta yang menyelesaikan sesi pada tryout ini.
               </div>
-            </div>
-          ))}
+            ) : (
+              board.entries.map((entry) => (
+                <div
+                  key={entry.memberId}
+                  className="grid grid-cols-[64px_1fr_100px_110px_110px] items-center px-5 py-4 text-[15px]"
+                >
+                  <span className="font-display text-[20px] leading-none text-[#1B1814] tabular-nums">
+                    #{entry.rank}
+                  </span>
+                  <span className="truncate pr-3 font-medium text-[#1B1814]">
+                    {entry.displayName}
+                  </span>
+                  <span className="text-right font-display text-[20px] leading-none text-[#A4461F] tabular-nums">
+                    {entry.score}
+                  </span>
+                  <span className="text-right text-[13px] text-[#656058] tabular-nums">
+                    {formatDurationHuman(entry.durationSeconds)}
+                  </span>
+                  <div className="flex justify-end">
+                    {entry.passed === true ? (
+                      <Badge tone="green">Lulus</Badge>
+                    ) : entry.passed === false ? (
+                      <Badge tone="rose">Belum</Badge>
+                    ) : (
+                      <Badge tone="neutral">Selesai</Badge>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         </div>
-      </Surface>
+      </div>
     </div>
   );
 }

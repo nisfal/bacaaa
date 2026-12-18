@@ -2,15 +2,20 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle, Ticket } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Surface } from "@/components/ui/surface";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  FourPointStar,
+} from "@/components/ui/WayfarerIcons";
 
 export function RedeemFormClient() {
   const router = useRouter();
   const [code, setCode] = useState("BIMBEL-CPNS-2026-X9K2");
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [redeemed, setRedeemed] = useState<{
     organizationName: string;
     assessmentId: string;
@@ -21,6 +26,7 @@ export function RedeemFormClient() {
     e.preventDefault();
     if (!code.trim()) return;
     setLoading(true);
+    setErrorMsg(null);
 
     try {
       const res = await fetch("/api/redeem", {
@@ -48,7 +54,9 @@ export function RedeemFormClient() {
       });
       toast.success("Kode akses B2B berhasil ditukarkan.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Gagal menukar kode.");
+      const msg = err instanceof Error ? err.message : "Gagal menukar kode.";
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -79,15 +87,16 @@ export function RedeemFormClient() {
   };
 
   return (
-    <Surface className="mx-auto max-w-lg p-6 sm:p-8 space-y-6">
-      <div className="space-y-1.5">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E6F4F1] text-[#0F766E]">
-          <Ticket size={22} weight="bold" />
+    <Surface className="mx-auto max-w-lg p-7 sm:p-9 space-y-6">
+      <div className="space-y-2">
+        <div className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#A4461F]">
+          <FourPointStar size={11} className="bg-[#A4461F]" />
+          <span>Akses Cohort B2B</span>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111111]">
-          Redeem Kode Akses B2B
+        <h1 className="font-display text-[32px] leading-[1.04] tracking-[-0.02em] text-[#1B1814]">
+          Redeem kode akses.
         </h1>
-        <p className="text-sm text-[#52525B]">
+        <p className="text-[15px] leading-[1.5] text-[#656058]">
           Masukkan kode cohort yang diberikan oleh bimbel, sekolah, atau tim HRD perusahaan Anda.
         </p>
       </div>
@@ -96,7 +105,7 @@ export function RedeemFormClient() {
         <div className="space-y-1.5">
           <label
             htmlFor="access-code"
-            className="block text-xs font-semibold uppercase tracking-wider text-[#3F3F46]"
+            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#656058]"
           >
             Kode Akses Peserta
           </label>
@@ -105,28 +114,42 @@ export function RedeemFormClient() {
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="Contoh: BIMBEL-CPNS-2026-X9K2"
-            className="font-mono uppercase"
+            className="bg-[#F4EBDD] font-mono uppercase"
             required
           />
-          <p className="text-xs text-[#71717A]">
-            Kode contoh tersedia untuk uji coba: <span className="font-mono">BIMBEL-CPNS-2026-X9K2</span> atau <span className="font-mono">HRD-DISC-2026-M4P7</span>.
+          <p className="text-[13px] text-[#656058]">
+            Kode contoh uji coba:{" "}
+            <span className="font-mono text-[#1B1814]">BIMBEL-CPNS-2026-X9K2</span>{" "}
+            atau{" "}
+            <span className="font-mono text-[#1B1814]">HRD-DISC-2026-M4P7</span>.
           </p>
         </div>
 
-        <Button type="submit" variant="primary" className="w-full" disabled={loading}>
-          {loading ? "Memverifikasi..." : "Verifikasi Kode Akses"}
+        {errorMsg && (
+          <p role="status" className="text-[14px] font-medium text-[#A4461F]">
+            {errorMsg}
+          </p>
+        )}
+
+        <Button
+          type="submit"
+          variant="primary"
+          className="w-full"
+          disabled={loading}
+        >
+          {loading ? "Memverifikasi..." : "Verifikasi kode akses"}
         </Button>
       </form>
 
       {redeemed && (
-        <div className="rounded-xl border border-[#A7D7C5] bg-[#E6F4F1] p-4 space-y-3">
-          <div className="flex items-start gap-2.5">
-            <CheckCircle size={20} weight="fill" className="mt-0.5 text-[#0F766E] shrink-0" />
+        <div className="rounded-[16px] border border-[rgba(164,70,31,0.3)] bg-[#F4EBDD] p-5 space-y-4">
+          <div className="flex items-start gap-3">
+            <CheckIcon size={18} className="mt-0.5 text-[#A4461F]" />
             <div className="space-y-0.5">
-              <p className="text-xs font-semibold text-[#0F5E57]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#A4461F]">
                 {redeemed.organizationName}
               </p>
-              <p className="text-sm font-bold text-[#111111]">
+              <p className="font-display text-[20px] leading-snug text-[#1B1814]">
                 {redeemed.assessmentTitle}
               </p>
             </div>
@@ -137,8 +160,8 @@ export function RedeemFormClient() {
             disabled={loading}
             onClick={handleStartExam}
           >
-            <span>Mulai Asesmen Sekarang</span>
-            <ArrowRight size={16} weight="bold" />
+            <span>Mulai asesmen sekarang</span>
+            <ArrowRightIcon size={16} />
           </Button>
         </div>
       )}

@@ -103,22 +103,22 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
               {data.passed === true && <Badge tone="green">Lulus Ambang Batas</Badge>}
               {data.passed === false && <Badge tone="rose">Belum Memenuhi Batas</Badge>}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1B1814]">
               {data.assessment.title}
             </h1>
-            <p className="text-base font-medium text-[#0F766E]">
+            <p className="text-base font-medium text-[#A4461F]">
               {data.narrativeProfile.headline}
             </p>
-            <p className="text-sm leading-relaxed text-[#52525B]">
+            <p className="text-sm leading-relaxed text-[#656058]">
               {data.narrativeProfile.fullSummary ?? data.narrativeProfile.teaser}
             </p>
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
             {data.totalScore !== null && (
-              <div className="rounded-xl border border-[#E5E5E3] bg-[#FAFAFA] px-5 py-3 text-left md:text-right">
-                <p className="text-xs font-medium text-[#71717A]">Total Skor</p>
-                <p className="font-mono text-3xl font-bold text-[#111111]">
+              <div className="rounded-xl border border-[rgba(27,24,20,0.12)] bg-[#F4EBDD] px-5 py-3 text-left md:text-right">
+                <p className="text-xs font-medium text-[#656058]">Total Skor</p>
+                <p className="font-mono text-3xl font-bold text-[#1B1814]">
                   {data.totalScore}
                 </p>
               </div>
@@ -128,7 +128,7 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
               {data.entitlement.hasFullReport ? (
                 <a
                   href={`/api/results/${data.attemptId}/pdf`}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F766E] px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#0D5F59] active:scale-[0.98]"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#A4461F] px-4 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[#8A3918] active:scale-[0.98]"
                 >
                   <DownloadSimple size={17} weight="bold" />
                   <span>Unduh Laporan PDF</span>
@@ -151,9 +151,9 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
               {data.assessment.category === "cpns" && (
                 <Link
                   href={`/leaderboard/${data.assessment.slug}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-4 text-sm font-medium text-[#111111] hover:bg-[#F4F4F5]"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-4 text-sm font-medium text-[#1B1814] hover:bg-[#F4F4F5]"
                 >
-                  <Trophy size={16} weight="bold" className="text-[#0F766E]" />
+                  <Trophy size={16} weight="bold" className="text-[#A4461F]" />
                   <span>
                     {data.rank
                       ? `Peringkat #${data.rank.nationalRank}`
@@ -168,7 +168,7 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
 
       {/* Adaptive Chart Breakdown */}
       <Surface className="p-6 sm:p-8 space-y-5">
-        <h2 className="text-lg font-semibold text-[#111111]">
+        <h2 className="text-lg font-semibold text-[#1B1814]">
           Analisis Rinci Performa
         </h2>
         <ResultChartsClient breakdown={data.breakdown} />
@@ -177,14 +177,14 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
       {/* Strengths & Recommendations */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Surface className="p-6 space-y-3">
-          <h2 className="text-base font-semibold text-[#111111]">Kekuatan Utama</h2>
+          <h2 className="text-base font-semibold text-[#1B1814]">Kekuatan Utama</h2>
           <ul className="space-y-2.5 text-sm leading-relaxed text-[#3F3F46]">
             {data.narrativeProfile.strengths.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <CheckCircle
                   size={18}
                   weight="fill"
-                  className="mt-0.5 shrink-0 text-[#0F766E]"
+                  className="mt-0.5 shrink-0 text-[#A4461F]"
                 />
                 <span>{item}</span>
               </li>
@@ -193,13 +193,13 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
         </Surface>
 
         <Surface className="p-6 space-y-3">
-          <h2 className="text-base font-semibold text-[#111111]">
+          <h2 className="text-base font-semibold text-[#1B1814]">
             Rekomendasi Tindak Lanjut
           </h2>
           <ul className="space-y-2.5 text-sm leading-relaxed text-[#3F3F46]">
             {data.narrativeProfile.recommendations.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A4461F]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -209,12 +209,12 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
 
       {/* Entitlement-Gated Pembahasan / Narrative Deep Dive */}
       <Surface className="p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E3] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(27,24,20,0.12)] pb-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#111111]">
+            <h2 className="text-lg font-semibold text-[#1B1814]">
               Pembahasan Soal & Laporan Lengkap
             </h2>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#656058] mt-0.5">
               Akses pembahasan dan unduhan PDF dilindungi melalui tabel entitlements.
             </p>
           </div>
@@ -225,14 +225,14 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
 
         {!data.entitlement.hasFullReport ? (
           <div className="flex flex-col items-center justify-center py-10 text-center space-y-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F4F4F2] text-[#52525B]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F4F4F2] text-[#656058]">
               <LockSimple size={24} weight="bold" />
             </div>
-            <p className="max-w-md text-sm text-[#52525B]">
+            <p className="max-w-md text-sm text-[#656058]">
               Buka akses untuk melihat kunci jawaban, pembahasan rinci per nomor,
               narasi mendalam, serta mengunduh laporan PDF siap cetak.
             </p>
-            <p className="text-xs text-[#71717A]">
+            <p className="text-xs text-[#656058]">
               Integrasi Xendit dijadwalkan pada tahap berikutnya. Gunakan tombol preview MVP di bawah untuk menguji alur entitlement.
             </p>
             <Button
@@ -262,10 +262,10 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
               return (
                 <div
                   key={item.questionId}
-                  className="rounded-lg border border-[#E5E5E3] bg-[#FAFAFA] p-4 space-y-2"
+                  className="rounded-lg border border-[rgba(27,24,20,0.12)] bg-[#F4EBDD] p-4 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm font-semibold text-[#111111]">
+                    <p className="text-sm font-semibold text-[#1B1814]">
                       {item.orderIndex}. {item.prompt}
                     </p>
                     {isExactRight === true && (
@@ -285,20 +285,20 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
                   </div>
 
                   {item.answerKey.type === "exact_option" && (
-                    <p className="text-xs text-[#52525B]">
+                    <p className="text-xs text-[#656058]">
                       Jawaban Anda:{" "}
                       <strong className="font-mono uppercase">
                         {selectedOption ?? "Kosong"}
                       </strong>{" "}
                       | Kunci:{" "}
-                      <strong className="font-mono uppercase text-[#0F766E]">
+                      <strong className="font-mono uppercase text-[#A4461F]">
                         {item.answerKey.correctOptionId}
                       </strong>
                     </p>
                   )}
 
                   {item.answerKey.type === "weighted_options" && selectedOption && (
-                    <p className="text-xs text-[#52525B]">
+                    <p className="text-xs text-[#656058]">
                       Pilihan Anda:{" "}
                       <strong className="font-mono uppercase">{selectedOption}</strong>{" "}
                       (Bobot: {item.answerKey.weights[selectedOption] ?? 0} dari 5)
@@ -306,7 +306,7 @@ export function ResultViewClient({ data }: { data: ResultViewData }) {
                   )}
 
                   {item.explanationMd && (
-                    <p className="text-xs leading-relaxed text-[#3F3F46] border-t border-[#E5E5E3] pt-2">
+                    <p className="text-xs leading-relaxed text-[#3F3F46] border-t border-[rgba(27,24,20,0.12)] pt-2">
                       {item.explanationMd}
                     </p>
                   )}

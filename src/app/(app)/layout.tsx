@@ -7,9 +7,12 @@ export default function AppAreaLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#FAFAFA]">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F4EBDD]">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
+      <main
+        id="main-content"
+        className="wayfarer-gutter mx-auto w-full flex-1 py-10 lg:py-14"
+      >
         {children}
       </main>
       <SiteFooter />

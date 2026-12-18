@@ -329,22 +329,22 @@ export function StudioWorkbenchClient({
       {/* Org Banner */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#A4461F]">
             <Buildings size={16} weight="bold" />
             <span>Multi-Tenant Studio | {organization.slug}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1B1814]">
             {organization.name}
           </h1>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl border border-[#E5E5E3] bg-white px-4 py-2.5">
-          <Coins size={20} weight="fill" className="text-[#0F766E]" />
+        <div className="flex items-center gap-3 rounded-xl border border-[rgba(27,24,20,0.12)] bg-white px-4 py-2.5">
+          <Coins size={20} weight="fill" className="text-[#A4461F]" />
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-[#71717A]">
+            <p className="text-[11px] uppercase tracking-wider text-[#656058]">
               Saldo Kredit B2B
             </p>
-            <p className="font-mono text-lg font-bold text-[#111111]">
+            <p className="font-mono text-lg font-bold text-[#1B1814]">
               {organization.creditBalance} kursi
             </p>
           </div>
@@ -352,14 +352,14 @@ export function StudioWorkbenchClient({
       </div>
 
       {/* Studio Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E5E5E3] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-[rgba(27,24,20,0.12)] pb-3">
         <button
           type="button"
           onClick={() => setActiveTab("assessments")}
           className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold cursor-pointer ${
             activeTab === "assessments"
-              ? "bg-[#111111] text-white"
-              : "bg-white text-[#52525B] border border-[#E5E5E3] hover:bg-[#F4F4F5]"
+              ? "bg-[#1B1814] text-white"
+              : "bg-white text-[#656058] border border-[rgba(27,24,20,0.12)] hover:bg-[#F4F4F5]"
           }`}
         >
           <Plus size={14} weight="bold" />
@@ -370,8 +370,8 @@ export function StudioWorkbenchClient({
           onClick={() => setActiveTab("import")}
           className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold cursor-pointer ${
             activeTab === "import"
-              ? "bg-[#111111] text-white"
-              : "bg-white text-[#52525B] border border-[#E5E5E3] hover:bg-[#F4F4F5]"
+              ? "bg-[#1B1814] text-white"
+              : "bg-white text-[#656058] border border-[rgba(27,24,20,0.12)] hover:bg-[#F4F4F5]"
           }`}
         >
           <Code size={14} weight="bold" />
@@ -382,8 +382,8 @@ export function StudioWorkbenchClient({
           onClick={() => setActiveTab("cohorts")}
           className={`inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold cursor-pointer ${
             activeTab === "cohorts"
-              ? "bg-[#111111] text-white"
-              : "bg-white text-[#52525B] border border-[#E5E5E3] hover:bg-[#F4F4F5]"
+              ? "bg-[#1B1814] text-white"
+              : "bg-white text-[#656058] border border-[rgba(27,24,20,0.12)] hover:bg-[#F4F4F5]"
           }`}
         >
           <Ticket size={14} weight="bold" />
@@ -395,7 +395,7 @@ export function StudioWorkbenchClient({
       {activeTab === "assessments" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Surface className="lg:col-span-5 p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#111111]">
+            <h2 className="text-base font-semibold text-[#1B1814]">
               Buat Template Asesmen Baru
             </h2>
             <form onSubmit={handleCreateAssessment} className="space-y-3.5">
@@ -488,10 +488,10 @@ export function StudioWorkbenchClient({
           </Surface>
 
           <Surface className="lg:col-span-7 p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#111111]">
+            <h2 className="text-base font-semibold text-[#1B1814]">
               Daftar Asesmen Organisasi
             </h2>
-            <div className="divide-y divide-[#E5E5E3]">
+            <div className="divide-y divide-[rgba(27,24,20,0.12)]">
               {assessments.map((a) => (
                 <div
                   key={a.id}
@@ -499,7 +499,7 @@ export function StudioWorkbenchClient({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-[#111111]">
+                      <span className="text-sm font-semibold text-[#1B1814]">
                         {a.title}
                       </span>
                       <Badge
@@ -508,7 +508,7 @@ export function StudioWorkbenchClient({
                         {a.status}
                       </Badge>
                     </div>
-                    <p className="font-mono text-xs text-[#71717A]">
+                    <p className="font-mono text-xs text-[#656058]">
                       {a.scoringStrategy} | tema:{a.uiTheme} | {a.questionCount} soal | v{a.version}
                     </p>
                   </div>
@@ -527,7 +527,7 @@ export function StudioWorkbenchClient({
                     )}
                     <Link
                       href={`/tes/${a.slug}`}
-                      className="inline-flex h-9 items-center rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs font-medium text-[#111111] hover:bg-[#F4F4F5]"
+                      className="inline-flex h-9 items-center rounded-lg border border-[#D4D4D8] bg-white px-3 text-xs font-medium text-[#1B1814] hover:bg-[#F4F4F5]"
                     >
                       Pratinjau
                     </Link>
@@ -545,10 +545,10 @@ export function StudioWorkbenchClient({
           <Surface className="lg:col-span-8 p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-semibold text-[#111111]">
+                <h2 className="text-base font-semibold text-[#1B1814]">
                   Bulk Import Bank Soal JSONB
                 </h2>
-                <p className="text-xs text-[#71717A]">
+                <p className="text-xs text-[#656058]">
                   Divalidasi ketat dengan skema Zod; payload peserta otomatis dipisah dari answerKey di server.
                 </p>
               </div>
@@ -579,19 +579,19 @@ export function StudioWorkbenchClient({
 
           <Surface className="lg:col-span-4 p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <CloudArrowUp size={20} weight="bold" className="text-[#0F766E]" />
-              <h2 className="text-base font-semibold text-[#111111]">
+              <CloudArrowUp size={20} weight="bold" className="text-[#A4461F]" />
+              <h2 className="text-base font-semibold text-[#1B1814]">
                 Upload Media Cloudflare R2
               </h2>
             </div>
-            <p className="text-xs leading-relaxed text-[#52525B]">
+            <p className="text-xs leading-relaxed text-[#656058]">
               Gunakan endpoint presigned URL untuk mengunggah gambar figural CPNS atau file audio instruksi anak langsung ke Cloudflare R2 tanpa melewati limit payload Vercel.
             </p>
             <Button variant="outline" className="w-full" onClick={handleTestPresign}>
               Uji Presigned URL Media
             </Button>
             {presignPreview && (
-              <div className="rounded-lg border border-[#E5E5E3] bg-[#FAFAFA] p-3 font-mono text-[11px] break-all text-[#3F3F46]">
+              <div className="rounded-lg border border-[rgba(27,24,20,0.12)] bg-[#F4EBDD] p-3 font-mono text-[11px] break-all text-[#3F3F46]">
                 {presignPreview}
               </div>
             )}
@@ -603,7 +603,7 @@ export function StudioWorkbenchClient({
       {activeTab === "cohorts" && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Surface className="lg:col-span-5 p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#111111]">
+            <h2 className="text-base font-semibold text-[#1B1814]">
               Terbitkan Kode Akses Cohort B2B
             </h2>
             <form onSubmit={handleCreateToken} className="space-y-3.5">
@@ -654,19 +654,19 @@ export function StudioWorkbenchClient({
 
           <div className="lg:col-span-7 space-y-6">
             <Surface className="p-6 space-y-3">
-              <h2 className="text-base font-semibold text-[#111111]">
+              <h2 className="text-base font-semibold text-[#1B1814]">
                 Kode Akses Aktif
               </h2>
-              <div className="divide-y divide-[#E5E5E3]">
+              <div className="divide-y divide-[rgba(27,24,20,0.12)]">
                 {tokens.map((tok) => (
                   <div
                     key={tok.id}
                     className="flex items-center justify-between py-3 text-sm"
                   >
-                    <span className="font-mono font-bold text-[#0F766E]">
+                    <span className="font-mono font-bold text-[#A4461F]">
                       {tok.code}
                     </span>
-                    <span className="font-mono text-xs text-[#52525B]">
+                    <span className="font-mono text-xs text-[#656058]">
                       Terpakai {tok.usedCount}/{tok.maxUses}
                     </span>
                   </div>
@@ -675,18 +675,18 @@ export function StudioWorkbenchClient({
             </Surface>
 
             <Surface className="p-6 space-y-3">
-              <h2 className="text-base font-semibold text-[#111111]">
+              <h2 className="text-base font-semibold text-[#1B1814]">
                 Riwayat Credit Ledger (Append-Only)
               </h2>
-              <div className="divide-y divide-[#E5E5E3]">
+              <div className="divide-y divide-[rgba(27,24,20,0.12)]">
                 {ledger.map((row) => (
                   <div
                     key={row.id}
                     className="flex items-center justify-between py-3 text-xs"
                   >
                     <div>
-                      <p className="font-medium text-[#111111]">{row.reason}</p>
-                      <p className="text-[#71717A]">
+                      <p className="font-medium text-[#1B1814]">{row.reason}</p>
+                      <p className="text-[#656058]">
                         {new Date(row.createdAt).toLocaleString("id-ID")}
                       </p>
                     </div>
@@ -700,7 +700,7 @@ export function StudioWorkbenchClient({
                       >
                         {row.delta >= 0 ? `+${row.delta}` : row.delta}
                       </p>
-                      <p className="text-[#71717A]">Saldo: {row.balanceAfter}</p>
+                      <p className="text-[#656058]">Saldo: {row.balanceAfter}</p>
                     </div>
                   </div>
                 ))}

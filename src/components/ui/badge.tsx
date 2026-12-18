@@ -3,16 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium tracking-wide",
+  "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em]",
   {
     variants: {
       tone: {
-        neutral: "bg-[#F4F4F2] text-[#3F3F46] border border-[#E4E4E7]",
-        teal: "bg-[#E6F4F1] text-[#0F5E57]",
-        blue: "bg-[#E1F3FE] text-[#1F6C9F]",
-        green: "bg-[#EDF3EC] text-[#2F6334]",
-        amber: "bg-[#FBF3DB] text-[#8F5F00]",
-        rose: "bg-[#FDEBEC] text-[#9F2F2D]",
+        neutral:
+          "border border-[rgba(27,24,20,0.16)] bg-transparent text-[#1B1814]",
+        teal: "border border-[rgba(27,24,20,0.16)] bg-[#FFF4E6] text-[#1B1814]",
+        blue: "border border-[rgba(27,24,20,0.16)] bg-[#FFF4E6] text-[#1B1814]",
+        green: "border border-[rgba(27,24,20,0.16)] bg-[#FFF4E6] text-[#1B1814]",
+        amber: "border border-[rgba(164,70,31,0.28)] bg-[#F5E2D6] text-[#A4461F]",
+        rose: "border border-[rgba(164,70,31,0.35)] bg-[#F5E2D6] text-[#A4461F]",
+        onImage:
+          "border border-[rgba(255,244,230,0.55)] bg-[rgba(255,244,230,0.14)] text-[#FFF4E6] backdrop-blur-[6px]",
       },
     },
     defaultVariants: {

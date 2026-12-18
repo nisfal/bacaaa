@@ -1,320 +1,332 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Brain,
-  Buildings,
-  ChartBar,
-  CloudCheck,
-  Exam,
-  ShieldCheck,
-  Smiley,
-  Timer,
-} from "@phosphor-icons/react/dist/ssr";
 import { RevealSection } from "@/components/motion/RevealSection";
-import { Badge } from "@/components/ui/badge";
+import {
+  WayfarerHeroParallax,
+  WayfarerMarqueeBand,
+} from "@/components/motion/WayfarerMotion";
+import { SectionHead } from "@/components/ui/SectionHead";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  FourPointStar,
+} from "@/components/ui/WayfarerIcons";
 import { formatDurationHuman, formatIdr } from "@/lib/utils";
 import { store } from "@/server/store/repository";
 
 export const dynamic = "force-dynamic";
 
 const CATEGORY_META = {
-  cpns: { label: "CPNS / CAT", tone: "blue" as const },
-  psychology: { label: "Psikologi", tone: "teal" as const },
-  kids: { label: "Tes Anak", tone: "amber" as const },
+  cpns: { label: "CPNS / CAT" },
+  psychology: { label: "Psikologi" },
+  kids: { label: "Tes Anak" },
 };
+
+const ARCHITECTURE_PILLARS = [
+  {
+    code: "01",
+    title: "Timer otoritas server",
+    body: "Waktu mulai dan batas akhir dikunci di Neon PostgreSQL dan Upstash Redis dengan toleransi jaringan 15 detik.",
+  },
+  {
+    code: "02",
+    title: "Auto-save tahan offline",
+    body: "Jawaban disimpan instan di IndexedDB lalu disinkronkan otomatis secara batch saat koneksi kembali stabil.",
+  },
+  {
+    code: "03",
+    title: "Isolasi kunci jawaban",
+    body: "Kunci jawaban, bobot TKP, dan pembahasan dipisah di server serta dilindungi verifikasi entitlement.",
+  },
+  {
+    code: "04",
+    title: "Multi-tenant & kredit B2B",
+    body: "Setiap bimbel, sekolah, atau HRD mengelola kuota kursi dalam credit ledger dan kode cohort terisolasi.",
+  },
+];
 
 export default async function HomePage() {
   const assessments = await store.listPublicAssessments();
 
   return (
     <div>
-      {/* 1. Asymmetric Split Hero (fits initial viewport, max 4 text elements, real image) */}
-      <section className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 lg:pt-14 lg:pb-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
-              Dynamic Assessment Engine
-            </p>
-            <h1 className="text-4xl font-bold tracking-tight text-[#111111] leading-[1.08] sm:text-5xl">
-              Satu mesin ujian untuk CPNS, psikotes, dan asesmen anak.
-            </h1>
-            <p className="max-w-[54ch] text-base leading-relaxed text-[#52525B]">
-              Konfigurasi aturan skor, tema antarmuka, timer server, dan tenant B2B dari satu arsitektur terpadu tanpa menulis ulang kode inti.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href="/katalog"
-                className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#0D5F59] active:scale-[0.98]"
-              >
-                <span>Jelajahi Katalog</span>
-                <ArrowRight size={16} weight="bold" />
-              </Link>
-              <Link
-                href="/studio"
-                className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#D4D4D8] bg-white px-5 text-sm font-semibold text-[#111111] transition-[background-color,transform] duration-150 hover:bg-[#F4F4F5] active:scale-[0.98]"
-              >
-                <span>Buka Studio B2B</span>
-              </Link>
-            </div>
+      {/* 1. Wayfarer Full-Bleed Hero with Camera Parallax & Bottom Glass Fact Band */}
+      <WayfarerHeroParallax
+        className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden bg-[#2A231D] text-[#FFF4E6]"
+        background={
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://picsum.photos/seed/bacaaa-exam-desk/1600/1000"
+              alt="Meja kerja tenang untuk simulasi dan asesmen digital"
+              className="h-full w-full object-cover opacity-65"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[rgba(29,24,20,0.48)] via-[rgba(29,24,20,0.28)] to-[rgba(29,24,20,0.88)]"
+            />
+          </>
+        }
+      >
+        {/* Hero main copy */}
+        <div className="max-w-4xl space-y-6">
+          <div className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]">
+            <FourPointStar size={13} className="bg-[#E9A779]" />
+            <span>Dynamic Assessment Engine</span>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-[#E5E5E3] bg-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://picsum.photos/seed/bacaaa-exam-desk/1200/800"
-                alt="Peserta sedang mengerjakan asesmen digital di meja kerja yang tenang"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
+          <h1 className="font-display text-balance text-[clamp(48px,7.5vw,116px)] leading-[0.88] tracking-[-0.025em] text-[#FFF4E6] drop-shadow-[0_14px_40px_rgba(20,10,4,0.42)]">
+            Satu mesin ujian untuk semua asesmen.
+          </h1>
+
+          <p className="text-pretty max-w-[44ch] text-[18px] sm:text-[20px] font-medium leading-[1.38] text-[#FFF4E6]/90 drop-shadow-[0_2px_20px_rgba(30,14,4,0.5)]">
+            Simulasi CPNS CAT, psikotes DISC & Kraepelin, dan observasi edukasi anak dalam satu arsitektur terpadu.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-6 pt-2">
+            <Link
+              href="/katalog"
+              className="inline-flex h-11 items-center gap-2.5 rounded-full bg-[#FFF4E6] px-[22px] text-[15px] font-semibold text-[#1B1814] shadow-[0_12px_30px_rgba(60,30,10,0.18)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-[#FFFFFF] active:scale-[0.98] focus-ring-wayfarer"
+            >
+              <span>Jelajahi katalog</span>
+              <ArrowRightIcon size={16} />
+            </Link>
+
+            <Link
+              href="/studio"
+              className="group inline-flex items-center gap-2 rounded-full bg-[rgba(29,24,20,0.5)] px-4 py-2 text-[15px] font-semibold text-[#FFF4E6] backdrop-blur-[8px] transition-all duration-200 hover:gap-3 hover:bg-[rgba(29,24,20,0.7)] focus-ring-wayfarer"
+            >
+              <span>Buka Studio B2B</span>
+              <ArrowRightIcon size={16} />
+            </Link>
           </div>
         </div>
-      </section>
+      </WayfarerHeroParallax>
 
-      {/* 2. Asymmetric 3-Cell Domain Bento Grid (exact 3 cells, varied surfaces & imagery) */}
-      <section className="border-t border-[#E5E5E3] bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
-              Tiga domain kontras dalam satu core engine
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#52525B]">
-              Setiap jenis tes memilih tema, jenis interaksi soal, dan strategi penilaian sendiri melalui konfigurasi JSONB.
+      {/* Bottom dark-glass 4-column fact band */}
+      <div className="relative z-10 -mt-[78px] border-t border-[rgba(255,244,230,0.16)] bg-[rgba(20,12,6,0.52)] backdrop-blur-[12px]">
+          <div className="wayfarer-gutter grid grid-cols-2 lg:grid-cols-4">
+            <div className="border-b border-r border-[rgba(255,244,230,0.16)] px-4 py-4 lg:border-b-0 lg:px-[var(--cell)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                Ruang Uji
+              </p>
+              <p className="font-display mt-1 text-[24px] sm:text-[30px] leading-none text-[#FFF4E6]">
+                3 tema aktif
+              </p>
+            </div>
+            <div className="border-b border-[rgba(255,244,230,0.16)] px-4 py-4 lg:border-b-0 lg:border-r lg:px-[var(--cell)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                Strategi Skor
+              </p>
+              <p className="font-display mt-1 text-[24px] sm:text-[30px] leading-none text-[#FFF4E6]">
+                4 mesin nilai
+              </p>
+            </div>
+            <div className="border-r border-[rgba(255,244,230,0.16)] px-4 py-4 lg:px-[var(--cell)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                Sinkronisasi
+              </p>
+              <p className="font-display mt-1 text-[24px] sm:text-[30px] leading-none text-[#FFF4E6]">
+                Offline-ready
+              </p>
+            </div>
+            <div className="px-4 py-4 lg:px-[var(--cell)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF4E6]/70">
+                Dukungan
+              </p>
+              <p className="font-display mt-1 text-[24px] sm:text-[30px] leading-none text-[#FFF4E6]">
+                B2C & B2B
+              </p>
+            </div>
+          </div>
+      </div>
+
+      {/* Wayfarer Scroll-Linked Marquee Band */}
+      <WayfarerMarqueeBand
+        items={[
+          "CPNS CAT",
+          "Psikotes DISC",
+          "Kraepelin",
+          "Asesmen Anak",
+          "Studio B2B",
+        ]}
+      />
+
+      {/* 2. Section 01: Tiga Domain Asesmen on 4-Column Hairline Grid */}
+      <section className="wayfarer-grid-section border-t border-[rgba(27,24,20,0.12)] bg-[#F4EBDD] py-[var(--section-y)]">
+        <div className="wayfarer-grid-overlay" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+
+        <SectionHead
+          number="01"
+          label="Domain"
+          headline="Tiga ruang uji dalam satu mesin."
+          note="Setiap paket memilih tema, tipe soal, dan strategi penilaian sendiri melalui konfigurasi JSONB."
+        />
+
+        <RevealSection className="wayfarer-gutter relative z-10 mt-[clamp(48px,6vw,88px)] grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {/* Card 1: CPNS */}
+          <div className="flex min-h-[250px] flex-col rounded-[22px] border border-[rgba(27,24,20,0.12)] bg-[#FFF4E6] p-6 lg:col-span-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#656058]">
+                CPNS / CAT
+              </span>
+              <span className="font-mono text-[11px] text-[#A4461F]">
+                weighted_category
+              </span>
+            </div>
+            <h3 className="font-display mt-auto pt-8 text-[28px] leading-[1.05] text-[#1B1814]">
+              Simulasi CPNS & CAT resmi.
+            </h3>
+            <p className="mt-2.5 max-w-[46ch] text-[15px] leading-[1.45] text-[#656058]">
+              Skor benar/salah TWK & TIU serta bobot berjenjang 1–5 untuk TKP, ambang batas sub-tes, dan ranking nasional real-time.
             </p>
           </div>
 
-          <RevealSection className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* Cell 1: CPNS CAT (Wide 7 cols, subtle cool slate tint) */}
-            <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-[#E5E5E3] bg-[#F6F7F9] p-6 sm:p-8 space-y-6">
-              <div className="space-y-3">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F4C81] text-white">
-                  <Exam size={22} weight="bold" />
-                </div>
-                <h3 className="text-xl font-bold text-[#111111]">
-                  Simulasi CPNS & CAT Resmi
-                </h3>
-                <p className="max-w-[54ch] text-sm leading-relaxed text-[#52525B]">
-                  Mendukung skor benar/salah (TWK, TIU) dan bobot berjenjang 1 hingga 5 (TKP), ambang batas per sub-tes, navigasi nomor cepat, serta ranking nasional real-time.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#334155]">
-                <span className="rounded-md border border-[#D4D8E1] bg-white px-2.5 py-1">
-                  weighted_category
-                </span>
-                <span className="rounded-md border border-[#D4D8E1] bg-white px-2.5 py-1">
-                  theme: formal
-                </span>
-                <span className="rounded-md border border-[#D4D8E1] bg-white px-2.5 py-1">
-                  strict_timer: true
-                </span>
-              </div>
+          {/* Card 2: Psikologi */}
+          <div className="flex min-h-[250px] flex-col rounded-[22px] border border-[rgba(27,24,20,0.12)] bg-[#FFF4E6] p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#656058]">
+                Psikologi
+              </span>
+              <span className="font-mono text-[11px] text-[#A4461F]">
+                dimension_matrix
+              </span>
             </div>
+            <h3 className="font-display mt-auto pt-8 text-[26px] leading-[1.05] text-[#1B1814]">
+              DISC, MBTI & Kraepelin.
+            </h3>
+            <p className="mt-2.5 text-[15px] leading-[1.45] text-[#656058]">
+              Pemetaan forced-choice dan uji kecepatan kolom berulang dengan kurva ketahanan.
+            </p>
+          </div>
 
-            {/* Cell 2: Psychology DISC & Kraepelin (5 cols, warm stone neutral) */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#E5E5E3] bg-[#F7F6F3] p-6 sm:p-8 space-y-6">
-              <div className="space-y-3">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#18181B] text-white">
-                  <Brain size={22} weight="bold" />
-                </div>
-                <h3 className="text-xl font-bold text-[#111111]">
-                  Psikotes DISC, MBTI & Kraepelin
-                </h3>
-                <p className="text-sm leading-relaxed text-[#52525B]">
-                  Pemetaan dimensi kepribadian forced-choice (MOST/LEAST) dan uji kecepatan kolom berulang dengan grafik radar, kurva ketahanan, serta laporan PDF naratif.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#3F3F46]">
-                <span className="rounded-md border border-[#E5E4DF] bg-white px-2.5 py-1">
-                  dimension_matrix
-                </span>
-                <span className="rounded-md border border-[#E5E4DF] bg-white px-2.5 py-1">
-                  speed_accuracy
-                </span>
-              </div>
+          {/* Card 3: Kids */}
+          <div className="flex min-h-[250px] flex-col rounded-[22px] border border-[rgba(27,24,20,0.12)] bg-[#FFF4E6] p-6">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#656058]">
+                Tes Anak
+              </span>
+              <span className="font-mono text-[11px] text-[#A4461F]">
+                rubric_developmental
+              </span>
             </div>
+            <h3 className="font-display mt-auto pt-8 text-[26px] leading-[1.05] text-[#1B1814]">
+              Observasi ramah tablet.
+            </h3>
+            <p className="mt-2.5 text-[15px] leading-[1.45] text-[#656058]">
+              Pembacaan suara instruksi, target sentuh besar, dan panduan stimulasi orang tua.
+            </p>
+          </div>
+        </RevealSection>
+      </section>
 
-            {/* Cell 3: Kids Assessment (Full 12 cols split with real editorial photo) */}
-            <div className="lg:col-span-12 grid grid-cols-1 overflow-hidden rounded-xl border border-[#E5E5E3] bg-[#FFFDF7] md:grid-cols-12">
-              <div className="md:col-span-7 flex flex-col justify-between p-6 sm:p-8 space-y-5">
-                <div className="space-y-3">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F766E] text-white">
-                    <Smiley size={22} weight="bold" />
-                  </div>
-                  <h3 className="text-xl font-bold text-[#111111]">
-                    Asesmen Anak & Edukasi Ramah Tablet
+      {/* 3. Section 02: Live Catalog on Paper */}
+      <section className="wayfarer-grid-section border-t border-[rgba(27,24,20,0.12)] bg-[#F4EBDD] py-[var(--section-y)]">
+        <div className="wayfarer-grid-overlay" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+
+        <SectionHead
+          number="02"
+          label="Katalog"
+          headline="Paket siap dicoba sekarang."
+          note="Uji langsung empat strategi penilaian berbeda dari katalog aktif."
+          linkHref="/katalog"
+          linkLabel="Lihat semua paket"
+        />
+
+        <RevealSection className="wayfarer-gutter relative z-10 mt-[clamp(48px,6vw,88px)] grid grid-cols-1 gap-5 md:grid-cols-2">
+          {assessments.map((item) => {
+            const cat = CATEGORY_META[item.category];
+            return (
+              <Link
+                key={item.id}
+                href={`/tes/${item.slug}`}
+                className="hover-lift group flex min-h-[236px] flex-col justify-between rounded-[22px] border border-[rgba(27,24,20,0.12)] bg-[#FFF4E6] p-6 focus-ring-wayfarer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-[#656058]">
+                    <FourPointStar size={8} className="bg-[#A4461F]" />
+                    <span>{cat.label}</span>
+                  </span>
+                  <span className="font-mono text-[11px] text-[#656058]">
+                    {item.scoringStrategy}
+                  </span>
+                </div>
+
+                <div className="mt-auto pt-6 space-y-2">
+                  <h3 className="font-display text-[26px] leading-[1.08] text-[#1B1814] group-hover:text-[#A4461F] transition-colors">
+                    {item.title}
                   </h3>
-                  <p className="max-w-[54ch] text-sm leading-relaxed text-[#52525B]">
-                    Dilengkapi pembacaan suara instruksi, kartu besar mudah sentuh, permainan pasangkan objek, umpan balik positif instan, dan panduan stimulasi bagi orang tua.
+                  <p className="text-pretty line-clamp-2 text-[15px] leading-[1.45] text-[#656058]">
+                    {item.description}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#0F5E57]">
-                  <span className="rounded-md border border-[#C6DEC3] bg-[#E6F4F1] px-2.5 py-1">
-                    rubric_developmental
+
+                <div className="mt-5 flex items-center justify-between border-t border-[rgba(27,24,20,0.12)] pt-4 text-[14px]">
+                  <span className="tabular-nums text-[#656058]">
+                    {item.questionCount} butir ·{" "}
+                    {formatDurationHuman(item.durationSeconds)}
                   </span>
-                  <span className="rounded-md border border-[#C6DEC3] bg-[#E6F4F1] px-2.5 py-1">
-                    theme: playful
-                  </span>
-                  <span className="rounded-md border border-[#C6DEC3] bg-[#E6F4F1] px-2.5 py-1">
-                    strict_timer: false
+                  <span className="inline-flex items-center gap-2 font-semibold text-[#1B1814] tabular-nums">
+                    <span>{formatIdr(item.priceIdr)}</span>
+                    <ArrowRightIcon
+                      size={15}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
                   </span>
                 </div>
+              </Link>
+            );
+          })}
+        </RevealSection>
+      </section>
+
+      {/* 4. Section 03: Architecture & Reliability */}
+      <section className="wayfarer-grid-section border-t border-[rgba(27,24,20,0.12)] bg-[#F4EBDD] py-[var(--section-y)]">
+        <div className="wayfarer-grid-overlay" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+
+        <SectionHead
+          number="03"
+          label="Arsitektur"
+          headline="Tahan lonjakan tryout nasional."
+          note="Dirancang untuk keandalan peserta individu maupun cohort B2B."
+          linkHref="/leaderboard/tryout-cpns-skd-nasional-batch-1"
+          linkLabel="Lihat leaderboard"
+        />
+
+        <div className="wayfarer-gutter relative z-10 mt-[clamp(48px,6vw,88px)] grid grid-cols-1 border-t border-[rgba(27,24,20,0.12)] md:grid-cols-2 lg:grid-cols-4">
+          {ARCHITECTURE_PILLARS.map((pillar) => (
+            <div
+              key={pillar.code}
+              className="flex flex-col justify-between border-b border-[rgba(27,24,20,0.12)] px-[var(--cell)] py-8 lg:border-b-0"
+            >
+              <div className="flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#A4461F]">
+                <CheckIcon size={16} />
+                <span>{pillar.code}</span>
               </div>
-              <div className="md:col-span-5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://picsum.photos/seed/bacaaa-kids-learning/900/650"
-                  alt="Anak belajar berhitung dan mengenal huruf bersama orang tua"
-                  className="h-full min-h-56 w-full object-cover"
-                />
+              <div className="mt-8 space-y-2">
+                <h3 className="font-display text-[24px] leading-[1.08] text-[#1B1814]">
+                  {pillar.title}
+                </h3>
+                <p className="text-pretty text-[15px] leading-[1.45] text-[#656058]">
+                  {pillar.body}
+                </p>
               </div>
             </div>
-          </RevealSection>
-        </div>
-      </section>
-
-      {/* 3. Live Interactive Catalog Section */}
-      <section className="border-t border-[#E5E5E3] bg-[#FAFAFA] py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
-                Paket asesmen siap dicoba sekarang
-              </h2>
-              <p className="text-sm text-[#52525B]">
-                Uji langsung empat strategi scoring berbeda dari katalog aktif berikut.
-              </p>
-            </div>
-            <Link
-              href="/katalog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:underline"
-            >
-              <span>Lihat semua paket</span>
-              <ArrowRight size={15} weight="bold" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {assessments.map((item) => {
-              const cat = CATEGORY_META[item.category];
-              return (
-                <Link
-                  key={item.id}
-                  href={`/tes/${item.slug}`}
-                  className="hover-lift flex flex-col justify-between rounded-xl border border-[#E5E5E3] bg-white p-6 space-y-5"
-                >
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone={cat.tone}>{cat.label}</Badge>
-                      <span className="font-mono text-xs text-[#71717A]">
-                        {item.scoringStrategy}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold text-[#111111]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#52525B] line-clamp-2">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-[#EFEFEF] pt-4 text-xs text-[#52525B]">
-                    <span>
-                      {item.questionCount} butir | {formatDurationHuman(item.durationSeconds)}
-                    </span>
-                    <span className="font-semibold text-[#0F766E]">
-                      {formatIdr(item.priceIdr)}
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Engineering Reliability & Multi-Tenant Guarantees (2nd & final eyebrow) */}
-      <section className="border-t border-[#E5E5E3] bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
-              Fondasi Arsitektur Produksi
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
-              Dirancang tahan lonjakan tryout dan siap skala B2B
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="space-y-2.5">
-              <Timer size={24} weight="bold" className="text-[#0F766E]" />
-              <h3 className="text-base font-semibold text-[#111111]">
-                Timer Otoritas Server
-              </h3>
-              <p className="text-sm leading-relaxed text-[#52525B]">
-                Waktu mulai dan batas akhir dikunci di Neon PostgreSQL dan Upstash Redis dengan toleransi jaringan 15 detik.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <CloudCheck size={24} weight="bold" className="text-[#0F766E]" />
-              <h3 className="text-base font-semibold text-[#111111]">
-                Auto-Save Tahan Offline
-              </h3>
-              <p className="text-sm leading-relaxed text-[#52525B]">
-                Jawaban disimpan instan di IndexedDB lalu disinkronkan secara batch otomatis saat jaringan kembali stabil.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <ShieldCheck size={24} weight="bold" className="text-[#0F766E]" />
-              <h3 className="text-base font-semibold text-[#111111]">
-                Isolasi Kunci Jawaban
-              </h3>
-              <p className="text-sm leading-relaxed text-[#52525B]">
-                Kunci jawaban, bobot TKP, dan pembahasan dipisah di server serta dilindungi verifikasi entitlement.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <Buildings size={24} weight="bold" className="text-[#0F766E]" />
-              <h3 className="text-base font-semibold text-[#111111]">
-                Multi-Tenant & Kredit B2B
-              </h3>
-              <p className="text-sm leading-relaxed text-[#52525B]">
-                Setiap bimbel, sekolah, atau HRD mengelola kuota kursi dalam credit ledger dan kode cohort terisolasi.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Clean Closing CTA (no duplicate CTA labels) */}
-      <section className="border-t border-[#E5E5E3] bg-[#FAFAFA] py-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">
-          <div className="space-y-1.5">
-            <h2 className="text-2xl font-bold tracking-tight text-[#111111]">
-              Siap menjalankan asesmen pertama Anda?
-            </h2>
-            <p className="text-sm text-[#52525B]">
-              Coba simulasi sebagai peserta atau kelola paket tes organisasi Anda di Studio.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/katalog"
-              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0F766E] px-5 text-sm font-semibold text-white hover:bg-[#0D5F59]"
-            >
-              <span>Jelajahi Katalog</span>
-              <ArrowRight size={16} weight="bold" />
-            </Link>
-            <Link
-              href="/leaderboard/tryout-cpns-skd-nasional-batch-1"
-              className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-[#D4D4D8] bg-white px-5 text-sm font-semibold text-[#111111] hover:bg-[#F4F4F5]"
-            >
-              <ChartBar size={16} weight="bold" />
-              <span>Lihat Leaderboard</span>
-            </Link>
-          </div>
+          ))}
         </div>
       </section>
     </div>
